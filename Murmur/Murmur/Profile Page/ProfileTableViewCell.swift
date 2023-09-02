@@ -10,6 +10,7 @@ import UIKit
 
 class ProfileTableViewCell: UITableViewCell {
     
+    var dynamicClosure: ((ProfileTableViewCell) -> Void)?
     var changePortraitClosure: ((ProfileTableViewCell) -> Void)?
     var settingClosure: ((ProfileTableViewCell) -> Void)?
     
@@ -104,7 +105,7 @@ class ProfileTableViewCell: UITableViewCell {
     
     @objc func dynamicButtonTouchUpInside() {
         
-        
+        self.dynamicClosure!(self)
         
     }
     

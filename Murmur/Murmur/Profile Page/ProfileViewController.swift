@@ -10,6 +10,7 @@ import SnapKit
 import Kingfisher
 import FirebaseFirestore
 import FirebaseCore
+import SwiftUI
 
 class ProfileViewController: UIViewController {
     
@@ -269,6 +270,16 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
             }
             if let picture = self.choosedPortraitFromAlbum {
                 cell.profileImageView.image = picture
+            }
+            
+            // MARK: Dynamic Island feature
+            cell.dynamicClosure = { _ in
+                let sView = PetSwiftUI()
+                let hostingController = UIHostingController(rootView: sView)
+
+                self.addChild(hostingController)
+                self.view.addSubview(hostingController.view)
+                hostingController.didMove(toParent: self)
             }
             
             return cell

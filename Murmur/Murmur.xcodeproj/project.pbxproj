@@ -9,6 +9,17 @@
 /* Begin PBXBuildFile section */
 		C8120E552A6CCB640060D883 /* HighlightButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8120E542A6CCB640060D883 /* HighlightButton.swift */; };
 		C813439A2A47E5D700F685F8 /* UIViewController_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81343992A47E5D700F685F8 /* UIViewController_Extension.swift */; };
+		C81F6D272AA39CB1002C21F5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C81F6D262AA39CB1002C21F5 /* WidgetKit.framework */; };
+		C81F6D292AA39CB1002C21F5 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C81F6D282AA39CB1002C21F5 /* SwiftUI.framework */; };
+		C81F6D2C2AA39CB1002C21F5 /* PetStatusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2B2AA39CB1002C21F5 /* PetStatusWidgetBundle.swift */; };
+		C81F6D2E2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */; };
+		C81F6D302AA39CB1002C21F5 /* PetStatusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2F2AA39CB1002C21F5 /* PetStatusWidget.swift */; };
+		C81F6D332AA39CB2002C21F5 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C81F6D322AA39CB2002C21F5 /* Assets.xcassets */; };
+		C81F6D352AA39CB2002C21F5 /* PetStatusWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D312AA39CB1002C21F5 /* PetStatusWidget.intentdefinition */; };
+		C81F6D362AA39CB2002C21F5 /* PetStatusWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D312AA39CB1002C21F5 /* PetStatusWidget.intentdefinition */; };
+		C81F6D392AA39CB2002C21F5 /* PetStatusWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */; };
+		C81F6D402AA39E4B002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */; };
 		C8212C5C2A5DAFC1006D2073 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */; };
 		C8212C5E2A5DB394006D2073 /* LogoNameFlash.json in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */; };
 		C8212C602A5EBE6C006D2073 /* PostDetailsPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */; };
@@ -82,10 +93,44 @@
 		DC450CD07D10418D1E75917C /* Pods_Murmur.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C81F6D372AA39CB2002C21F5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C8C72C182A39DA350025E693 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C81F6D242AA39CB1002C21F5;
+			remoteInfo = PetStatusWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C81F6D3A2AA39CB2002C21F5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C81F6D392AA39CB2002C21F5 /* PetStatusWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Murmur.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8120E542A6CCB640060D883 /* HighlightButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlightButton.swift; sourceTree = SOURCE_ROOT; };
 		C81343992A47E5D700F685F8 /* UIViewController_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIViewController_Extension.swift; sourceTree = "<group>"; };
+		C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PetStatusWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C81F6D262AA39CB1002C21F5 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		C81F6D282AA39CB1002C21F5 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		C81F6D2B2AA39CB1002C21F5 /* PetStatusWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStatusWidgetBundle.swift; sourceTree = "<group>"; };
+		C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStatusWidgetLiveActivity.swift; sourceTree = "<group>"; };
+		C81F6D2F2AA39CB1002C21F5 /* PetStatusWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetStatusWidget.swift; sourceTree = "<group>"; };
+		C81F6D312AA39CB1002C21F5 /* PetStatusWidget.intentdefinition */ = {isa = PBXFileReference; lastKnownFileType = file.intentdefinition; path = PetStatusWidget.intentdefinition; sourceTree = "<group>"; };
+		C81F6D322AA39CB2002C21F5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C81F6D342AA39CB2002C21F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSwiftUI.swift; sourceTree = "<group>"; };
 		C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = LogoNameFlash.json; sourceTree = "<group>"; };
 		C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailsPopupView.swift; sourceTree = "<group>"; };
@@ -165,6 +210,15 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C81F6D222AA39CB1002C21F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C81F6D292AA39CB1002C21F5 /* SwiftUI.framework in Frameworks */,
+				C81F6D272AA39CB1002C21F5 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C8C72C1D2A39DA350025E693 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -180,6 +234,8 @@
 			isa = PBXGroup;
 			children = (
 				BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */,
+				C81F6D262AA39CB1002C21F5 /* WidgetKit.framework */,
+				C81F6D282AA39CB1002C21F5 /* SwiftUI.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -191,6 +247,20 @@
 				D51D7A4E17E030FDC9A09813 /* Pods-Murmur.release.xcconfig */,
 			);
 			path = Pods;
+			sourceTree = "<group>";
+		};
+		C81F6D2A2AA39CB1002C21F5 /* PetStatusWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C81F6D2B2AA39CB1002C21F5 /* PetStatusWidgetBundle.swift */,
+				C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */,
+				C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */,
+				C81F6D2F2AA39CB1002C21F5 /* PetStatusWidget.swift */,
+				C81F6D312AA39CB1002C21F5 /* PetStatusWidget.intentdefinition */,
+				C81F6D322AA39CB2002C21F5 /* Assets.xcassets */,
+				C81F6D342AA39CB2002C21F5 /* Info.plist */,
+			);
+			path = PetStatusWidget;
 			sourceTree = "<group>";
 		};
 		C83CFAE72A6E5A81000AC6DB /* Manager */ = {
@@ -288,7 +358,9 @@
 				C8C72C222A39DA350025E693 /* Murmur */,
 				C8C4DD4D2A3AC1F60037B4F5 /* Murmur.app */,
 				C363AD4F805F687B9333EE1A /* Pods */,
+				C81F6D2A2AA39CB1002C21F5 /* PetStatusWidget */,
 				37FF0A8CEE831EE25FAFCB7C /* Frameworks */,
+				C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */,
 			);
 			sourceTree = "<group>";
 		};
@@ -352,6 +424,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C81F6D242AA39CB1002C21F5 /* PetStatusWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C81F6D3D2AA39CB2002C21F5 /* Build configuration list for PBXNativeTarget "PetStatusWidgetExtension" */;
+			buildPhases = (
+				C81F6D212AA39CB1002C21F5 /* Sources */,
+				C81F6D222AA39CB1002C21F5 /* Frameworks */,
+				C81F6D232AA39CB1002C21F5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PetStatusWidgetExtension;
+			productName = PetStatusWidgetExtension;
+			productReference = C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C8C72C1F2A39DA350025E693 /* Murmur */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C8C72C342A39DA360025E693 /* Build configuration list for PBXNativeTarget "Murmur" */;
@@ -363,10 +452,12 @@
 				C8C72C1E2A39DA350025E693 /* Resources */,
 				B7DB7766A9F540016EB5A24E /* [CP] Embed Pods Frameworks */,
 				C8F2A8742A6A21CF0065314C /* ShellScript */,
+				C81F6D3A2AA39CB2002C21F5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C81F6D382AA39CB2002C21F5 /* PBXTargetDependency */,
 			);
 			name = Murmur;
 			productName = Murmur;
@@ -383,6 +474,9 @@
 				LastSwiftUpdateCheck = 1430;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					C81F6D242AA39CB1002C21F5 = {
+						CreatedOnToolsVersion = 14.3;
+					};
 					C8C72C1F2A39DA350025E693 = {
 						CreatedOnToolsVersion = 14.3;
 					};
@@ -402,11 +496,20 @@
 			projectRoot = "";
 			targets = (
 				C8C72C1F2A39DA350025E693 /* Murmur */,
+				C81F6D242AA39CB1002C21F5 /* PetStatusWidgetExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		C81F6D232AA39CB1002C21F5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C81F6D332AA39CB2002C21F5 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C8C72C1E2A39DA350025E693 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -505,6 +608,17 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C81F6D212AA39CB1002C21F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C81F6D352AA39CB2002C21F5 /* PetStatusWidget.intentdefinition in Sources */,
+				C81F6D302AA39CB1002C21F5 /* PetStatusWidget.swift in Sources */,
+				C81F6D2E2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */,
+				C81F6D2C2AA39CB1002C21F5 /* PetStatusWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C8C72C1C2A39DA350025E693 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -561,21 +675,32 @@
 				C8212C622A5EC4FC006D2073 /* TagCollectionViewCell.swift in Sources */,
 				C8CEADD32A4F2772006163EB /* CustomTabBarController.swift in Sources */,
 				C8ADDECB2A4D7A3E00C9069D /* UIColor_Extension.swift in Sources */,
+				C81F6D362AA39CB2002C21F5 /* PetStatusWidget.intentdefinition in Sources */,
 				C8C4DD512A3AE3F30037B4F5 /* PostViewController.swift in Sources */,
 				C8BAE6E22A464BE600ED6941 /* InitialViewController.swift in Sources */,
 				C8B627EA2A56A309002327D5 /* TimeStamp_Extension.swift in Sources */,
 				C82687442A4EC0F500237D68 /* SettingViewController.swift in Sources */,
 				C8C55F9C2A48A9CA00FAE03E /* ChatRoomBaseViewController.swift in Sources */,
 				C8AC51262A53C97100EA58B9 /* SignUpNickNameViewController.swift in Sources */,
+				C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */,
 				C8120E552A6CCB640060D883 /* HighlightButton.swift in Sources */,
 				C8F5B3152A41B6E200478D2E /* MeAnnotation.swift in Sources */,
 				C840F45B2A3F6F7B000604E6 /* FirebaseModel.swift in Sources */,
 				C8F041EE2A4B49310044BE9C /* ScrollTableViewCell.swift in Sources */,
+				C81F6D402AA39E4B002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */,
 				C8B51EA02A959B4900114462 /* UITabBar_Extension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C81F6D382AA39CB2002C21F5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C81F6D242AA39CB1002C21F5 /* PetStatusWidgetExtension */;
+			targetProxy = C81F6D372AA39CB2002C21F5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		C8C72C292A39DA350025E693 /* Main.storyboard */ = {
@@ -589,6 +714,63 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		C81F6D3B2AA39CB2002C21F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 8MUTKC7BV7;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PetStatusWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PetStatusWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cleopatra.Murmur.PetStatusWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C81F6D3C2AA39CB2002C21F5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8MUTKC7BV7;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PetStatusWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PetStatusWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = cleopatra.Murmur.PetStatusWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		C8C72C322A39DA360025E693 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -709,6 +891,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = E9C8B595076B3945BA1BAAC2 /* Pods-Murmur.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Murmur/MurmurDebug.entitlements;
@@ -723,6 +906,7 @@
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location lets us show the Murmur posts and users nearby.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Allow photo access to choose photos for Murmur posts or custom settings";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Allow photo access to choose photos for Murmur posts or custom settings";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -730,7 +914,7 @@
 				INFOPLIST_KEY_UIStatusBarStyle = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -751,6 +935,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = D51D7A4E17E030FDC9A09813 /* Pods-Murmur.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Murmur/MurmurRelease.entitlements;
@@ -764,6 +949,7 @@
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Your location lets us show the Murmur posts and users nearby.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Allow photo access to choose photos for Murmur posts or custom settings";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Allow photo access to choose photos for Murmur posts or custom settings";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = "";
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -771,7 +957,7 @@
 				INFOPLIST_KEY_UIStatusBarStyle = "";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -791,6 +977,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C81F6D3D2AA39CB2002C21F5 /* Build configuration list for PBXNativeTarget "PetStatusWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C81F6D3B2AA39CB2002C21F5 /* Debug */,
+				C81F6D3C2AA39CB2002C21F5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C8C72C1B2A39DA350025E693 /* Build configuration list for PBXProject "Murmur" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
