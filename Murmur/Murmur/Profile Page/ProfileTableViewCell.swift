@@ -19,6 +19,16 @@ class ProfileTableViewCell: UITableViewCell {
 //        changePortraitButton.addTarget(self, action: #selector(changePortraitButtonTouchUpInside), for: .touchUpInside)
 //        return changePortraitButton
 //    }()
+    private lazy var dynamicButton: UIButton = {
+        let dynamicButton = UIButton()
+//        dynamicButton.setImage(UIImage(systemName: "gearshape"), for: .normal)
+        dynamicButton.setTitle("Start Activity", for: .normal)
+        // MARK: 更改 button image 尺寸
+        dynamicButton.setPreferredSymbolConfiguration(UIImage.SymbolConfiguration(pointSize: 22), forImageIn: .normal)
+        dynamicButton.tintColor = .SecondaryLight
+        dynamicButton.addTarget(self, action: #selector(dynamicButtonTouchUpInside), for: .touchUpInside)
+        return dynamicButton
+    }()
     var click = true
     lazy var changePortraitButton: HighlightButton = {
         var changePortraitButton = HighlightButton()
@@ -69,8 +79,7 @@ class ProfileTableViewCell: UITableViewCell {
     }()
     let murmurLabel: UILabel = {
         let murmurLabel = UILabel()
-//        murmurLabel.text = "最新塗鴉最新塗鴉最新塗鴉最新塗鴉最新塗鴉最新塗鴉最"
-        // TODO: 修改 Lable Extension
+        // TODO: 修改 Label Extension
         murmurLabel.addInterlineSpacing(spacingValue: 5)
         murmurLabel.attributedText = NSAttributedString(string: "逮吧直直撞 直直撞 直直撞直直撞", attributes: [
             NSAttributedString.Key.font: UIFont(name: "PingFangTC-Regular", size: 13.0),
@@ -93,12 +102,18 @@ class ProfileTableViewCell: UITableViewCell {
         return settingButton
     }()
     
+    @objc func dynamicButtonTouchUpInside() {
+        
+        
+        
+    }
+    
     func layoutView() {
         
 //        profileImageView.isHidden = false
 //        profileView.isHidden = true
         
-        [profileView, profileImageView, changePortraitButton, userNameLabel, murmurLabel, settingButton].forEach { subview in
+        [profileView, profileImageView, changePortraitButton, userNameLabel, murmurLabel, dynamicButton, settingButton].forEach { subview in
             self.contentView.addSubview(subview)
         }
 
@@ -124,6 +139,13 @@ class ProfileTableViewCell: UITableViewCell {
         murmurLabel.snp.makeConstraints { make in
             make.top.equalTo(userNameLabel.snp.bottom).offset(80)
             make.width.equalTo(200)
+            make.centerX.equalTo(self.contentView.snp.centerX)
+        }
+        
+        dynamicButton.snp.makeConstraints { make in
+            make.top.equalTo(murmurLabel).offset(16)
+            make.width.equalTo(180)
+            make.height.equalTo(40)
             make.centerX.equalTo(self.contentView.snp.centerX)
         }
         
