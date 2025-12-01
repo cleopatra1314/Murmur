@@ -84,6 +84,14 @@
 		C8CE20702A640FDE00448A99 /* TagCollecionCell1.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CE206F2A640FDE00448A99 /* TagCollecionCell1.swift */; };
 		C8CE20722A643A1D00448A99 /* TagCollectionViewFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CE20712A643A1D00448A99 /* TagCollectionViewFlowLayout.swift */; };
 		C8CEADD32A4F2772006163EB /* CustomTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CEADD22A4F2772006163EB /* CustomTabBarController.swift */; };
+		C8E497C32EDD486D00DAC216 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497C22EDD486D00DAC216 /* Lottie */; };
+		C8E497C82EDD488F00DAC216 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497C72EDD488F00DAC216 /* SnapKit */; };
+		C8E497CD2EDD4ADA00DAC216 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497CC2EDD4ADA00DAC216 /* Kingfisher */; };
+		C8E497D12EDD52ED00DAC216 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497D02EDD52ED00DAC216 /* FirebaseAI */; };
+		C8E497D32EDD52ED00DAC216 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497D22EDD52ED00DAC216 /* FirebaseAnalytics */; };
+		C8E497D52EDD52ED00DAC216 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497D42EDD52ED00DAC216 /* FirebaseAnalyticsCore */; };
+		C8E497D72EDD52ED00DAC216 /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497D62EDD52ED00DAC216 /* FirebaseAnalyticsIdentitySupport */; };
+		C8E497D92EDD52ED00DAC216 /* FirebaseAnalyticsOnDeviceConversion in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497D82EDD52ED00DAC216 /* FirebaseAnalyticsOnDeviceConversion */; };
 		C8F041EA2A4B3D6F0044BE9C /* FootPrintViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041E92A4B3D6F0044BE9C /* FootPrintViewController.swift */; };
 		C8F041EC2A4B41180044BE9C /* PostsCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041EB2A4B41180044BE9C /* PostsCollectionViewCell.swift */; };
 		C8F041EE2A4B49310044BE9C /* ScrollTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041ED2A4B49310044BE9C /* ScrollTableViewCell.swift */; };
@@ -223,7 +231,15 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C8E497D72EDD52ED00DAC216 /* FirebaseAnalyticsIdentitySupport in Frameworks */,
+				C8E497D12EDD52ED00DAC216 /* FirebaseAI in Frameworks */,
+				C8E497CD2EDD4ADA00DAC216 /* Kingfisher in Frameworks */,
+				C8E497D32EDD52ED00DAC216 /* FirebaseAnalytics in Frameworks */,
+				C8E497D92EDD52ED00DAC216 /* FirebaseAnalyticsOnDeviceConversion in Frameworks */,
 				DC450CD07D10418D1E75917C /* Pods_Murmur.framework in Frameworks */,
+				C8E497C82EDD488F00DAC216 /* SnapKit in Frameworks */,
+				C8E497D52EDD52ED00DAC216 /* FirebaseAnalyticsCore in Frameworks */,
+				C8E497C32EDD486D00DAC216 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -460,6 +476,16 @@
 				C81F6D382AA39CB2002C21F5 /* PBXTargetDependency */,
 			);
 			name = Murmur;
+			packageProductDependencies = (
+				C8E497C22EDD486D00DAC216 /* Lottie */,
+				C8E497C72EDD488F00DAC216 /* SnapKit */,
+				C8E497CC2EDD4ADA00DAC216 /* Kingfisher */,
+				C8E497D02EDD52ED00DAC216 /* FirebaseAI */,
+				C8E497D22EDD52ED00DAC216 /* FirebaseAnalytics */,
+				C8E497D42EDD52ED00DAC216 /* FirebaseAnalyticsCore */,
+				C8E497D62EDD52ED00DAC216 /* FirebaseAnalyticsIdentitySupport */,
+				C8E497D82EDD52ED00DAC216 /* FirebaseAnalyticsOnDeviceConversion */,
+			);
 			productName = Murmur;
 			productReference = C8C4DD4D2A3AC1F60037B4F5 /* Murmur.app */;
 			productType = "com.apple.product-type.application";
@@ -491,6 +517,12 @@
 				Base,
 			);
 			mainGroup = C8C72C172A39DA350025E693;
+			packageReferences = (
+				C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */,
+				C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+				C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			productRefGroup = C8C72C172A39DA350025E693;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1005,6 +1037,84 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.2;
+			};
+		};
+		C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+		C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.6.2;
+			};
+		};
+		C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.15.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C8E497C22EDD486D00DAC216 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+		C8E497C72EDD488F00DAC216 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		C8E497CC2EDD4ADA00DAC216 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		C8E497D02EDD52ED00DAC216 /* FirebaseAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAI;
+		};
+		C8E497D22EDD52ED00DAC216 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		C8E497D42EDD52ED00DAC216 /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		C8E497D62EDD52ED00DAC216 /* FirebaseAnalyticsIdentitySupport */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsIdentitySupport;
+		};
+		C8E497D82EDD52ED00DAC216 /* FirebaseAnalyticsOnDeviceConversion */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C8E497CF2EDD52ED00DAC216 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsOnDeviceConversion;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C8C72C182A39DA350025E693 /* Project object */;
 }
