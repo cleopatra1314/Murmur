@@ -41,6 +41,7 @@
 #import "Crashlytics/Crashlytics/Components/FIRCLSApplication.h"
 #import "Crashlytics/Crashlytics/Components/FIRCLSUserLogging.h"
 #import "Crashlytics/Crashlytics/Controllers/FIRCLSAnalyticsManager.h"
+#import "Crashlytics/Crashlytics/Controllers/FIRCLSContextManager.h"
 #import "Crashlytics/Crashlytics/Controllers/FIRCLSExistingReportManager.h"
 #import "Crashlytics/Crashlytics/Controllers/FIRCLSManagerData.h"
 #import "Crashlytics/Crashlytics/Controllers/FIRCLSMetricKitManager.h"
@@ -135,6 +136,8 @@ typedef NSNumber FIRCLSWrappedReportAction;
 @property(nonatomic, strong) FIRCLSAnalyticsManager *analyticsManager;
 @property(nonatomic, strong) FIRCLSExistingReportManager *existingReportManager;
 
+@property(nonatomic, strong) FIRCLSContextManager *contextManager;
+
 // Internal Managers
 @property(nonatomic, strong) FIRCLSSettingsManager *settingsManager;
 @property(nonatomic, strong) FIRCLSNotificationManager *notificationManager;
@@ -165,6 +168,7 @@ typedef NSNumber FIRCLSWrappedReportAction;
   _installIDModel = managerData.installIDModel;
   _settings = managerData.settings;
   _executionIDModel = managerData.executionIDModel;
+  _contextManager = managerData.contextManager;
 
   _existingReportManager = existingReportManager;
   _analyticsManager = analyticsManager;
@@ -264,7 +268,7 @@ typedef NSNumber FIRCLSWrappedReportAction;
   return _unsentReportsHandled;
 }
 
-- (FBLPromise<NSNumber *> *)startWithProfilingMark:(FIRCLSProfileMark)mark {
+- (FBLPromise<NSNumber *> *)startWithProfiling {
   NSString *executionIdentifier = self.executionIDModel.executionID;
 
   // This needs to be called before the new report is created for
@@ -285,15 +289,26 @@ typedef NSNumber FIRCLSWrappedReportAction;
 
   BOOL launchFailure = [self.launchMarker checkForAndCreateLaunchMarker];
 
-  FIRCLSInternalReport *report = [self setupCurrentReport:executionIdentifier];
+  __block FIRCLSInternalReport *report = [self setupCurrentReport:executionIdentifier];
   if (!report) {
     FIRCLSErrorLog(@"Unable to setup a new report");
   }
 
-  if (![self startCrashReporterWithProfilingMark:mark report:report]) {
-    FIRCLSErrorLog(@"Unable to start crash reporter");
-    report = nil;
-  }
+  FBLPromise<NSNumber *> *reportProfilingPromise;
+  reportProfilingPromise =
+      [[self startCrashReporterWithProfilingReport:report] then:^id _Nullable(id _Nullable value) {
+        if ([value isEqual:@NO]) {
+          FIRCLSErrorLog(@"Unable to start crash reporter");
+          report = nil;
+          return [FBLPromise resolvedWith:@NO];
+        }
+
+        // empty for disabled start-up time
+        dispatch_async(FIRCLSGetLoggingQueue(), ^{
+          FIRCLSUserLoggingWriteInternalKeyValue(FIRCLSStartTimeKey, @"");
+        });
+        return [FBLPromise resolvedWith:@YES];
+      }];
 
 #if CLS_METRICKIT_SUPPORTED
   if (@available(iOS 15, *)) {
@@ -313,9 +328,12 @@ typedef NSNumber FIRCLSWrappedReportAction;
     [self beginSettingsWithToken:dataCollectionToken];
 
     // Wait for MetricKit data to be available, then continue to send reports and resolve promise.
-    promise = [[self waitForMetricKitData]
+    promise = [[reportProfilingPromise onQueue:_dispatchQueue
+                                          then:^id _Nullable(id _Nullable value) {
+                                            return [self waitForMetricKitData];
+                                          }]
         onQueue:_dispatchQueue
-           then:^id _Nullable(id _Nullable metricKitValue) {
+           then:^id _Nullable(id _Nullable value) {
              [self beginReportUploadsWithToken:dataCollectionToken blockingSend:launchFailure];
 
              // If data collection is enabled, the SDK will not notify the user
@@ -331,38 +349,33 @@ typedef NSNumber FIRCLSWrappedReportAction;
 
     // Wait for an action to get sent, either from processReports: or automatic data collection,
     // and for MetricKit data to be available.
-    promise = [[FBLPromise all:@[ [self waitForReportAction], [self waitForMetricKitData] ]]
+    promise = [[reportProfilingPromise
         onQueue:_dispatchQueue
-           then:^id _Nullable(NSArray *_Nullable wrappedActionAndData) {
-             // Process the actions for the reports on disk.
-             FIRCLSReportAction action = [[wrappedActionAndData firstObject] reportActionValue];
+           then:^id _Nullable(id _Nullable value) {
+             return [FBLPromise all:@[ [self waitForReportAction], [self waitForMetricKitData] ]];
+           }] onQueue:_dispatchQueue
+                 then:^id _Nullable(NSArray *_Nullable wrappedActionAndData) {
+                   // Process the actions for the reports on disk.
+                   FIRCLSReportAction action =
+                       [[wrappedActionAndData firstObject] reportActionValue];
 
-             if (action == FIRCLSReportActionSend) {
-               FIRCLSDebugLog(@"Sending unsent reports.");
-               FIRCLSDataCollectionToken *dataCollectionToken =
-                   [FIRCLSDataCollectionToken validToken];
+                   if (action == FIRCLSReportActionSend) {
+                     FIRCLSDebugLog(@"Sending unsent reports.");
+                     FIRCLSDataCollectionToken *dataCollectionToken =
+                         [FIRCLSDataCollectionToken validToken];
 
-               [self beginSettingsWithToken:dataCollectionToken];
+                     [self beginSettingsWithToken:dataCollectionToken];
 
-               [self beginReportUploadsWithToken:dataCollectionToken blockingSend:NO];
+                     [self beginReportUploadsWithToken:dataCollectionToken blockingSend:NO];
 
-             } else if (action == FIRCLSReportActionDelete) {
-               FIRCLSDebugLog(@"Deleting unsent reports.");
-               [self.existingReportManager deleteUnsentReports];
-             } else {
-               FIRCLSErrorLog(@"Unknown report action: %d", action);
-             }
-             return @(report != nil);
-           }];
-  }
-
-  if (report != nil) {
-    // capture the start-up time here, but record it asynchronously
-    double endMark = FIRCLSProfileEnd(mark);
-
-    dispatch_async(FIRCLSGetLoggingQueue(), ^{
-      FIRCLSUserLoggingWriteInternalKeyValue(FIRCLSStartTimeKey, [@(endMark) description]);
-    });
+                   } else if (action == FIRCLSReportActionDelete) {
+                     FIRCLSDebugLog(@"Deleting unsent reports.");
+                     [self.existingReportManager deleteUnsentReports];
+                   } else {
+                     FIRCLSErrorLog(@"Unknown report action: %d", action);
+                   }
+                   return @(report != nil);
+                 }];
   }
 
   // To make the code more predictable and therefore testable, don't resolve the startup promise
@@ -410,26 +423,26 @@ typedef NSNumber FIRCLSWrappedReportAction;
   }
 }
 
-- (BOOL)startCrashReporterWithProfilingMark:(FIRCLSProfileMark)mark
-                                     report:(FIRCLSInternalReport *)report {
+- (FBLPromise<NSNumber *> *)startCrashReporterWithProfilingReport:(FIRCLSInternalReport *)report {
   if (!report) {
-    return NO;
+    return [FBLPromise resolvedWith:@NO];
   }
 
-  if (!FIRCLSContextInitialize(report, self.settings, _fileManager)) {
-    return NO;
-  }
+  return [[self.contextManager setupContextWithReport:report
+                                             settings:self.settings
+                                          fileManager:_fileManager]
+      then:^id _Nullable(id _Nullable value) {
+        [self.notificationManager registerNotificationListener];
 
-  [self.notificationManager registerNotificationListener];
+        [self.analyticsManager registerAnalyticsListener];
 
-  [self.analyticsManager registerAnalyticsListener];
+        [self crashReportingSetupCompleted];
 
-  [self crashReportingSetupCompleted:mark];
-
-  return YES;
+        return [FBLPromise resolvedWith:@YES];
+      }];
 }
 
-- (void)crashReportingSetupCompleted:(FIRCLSProfileMark)mark {
+- (void)crashReportingSetupCompleted {
   // check our handlers
   FIRCLSDispatchAfter(2.0, dispatch_get_main_queue(), ^{
     FIRCLSExceptionCheckHandlers((__bridge void *)(self));
@@ -441,12 +454,12 @@ typedef NSNumber FIRCLSWrappedReportAction;
 #endif
   });
 
-  // remove the launch failure marker and record the startup time
+  // remove the launch failure marker and records and empty string since
+  // we're avoiding mach_absolute_time calls.
   dispatch_async(dispatch_get_main_queue(), ^{
     [self.launchMarker removeLaunchFailureMarker];
     dispatch_async(FIRCLSGetLoggingQueue(), ^{
-      FIRCLSUserLoggingWriteInternalKeyValue(FIRCLSFirstRunloopTurnTimeKey,
-                                             [@(FIRCLSProfileEnd(mark)) description]);
+      FIRCLSUserLoggingWriteInternalKeyValue(FIRCLSFirstRunloopTurnTimeKey, @"");
     });
   });
 }
@@ -455,7 +468,7 @@ typedef NSNumber FIRCLSWrappedReportAction;
   // When the ApplicationIdentifierModel fails to initialize, it is usually due to
   // failing computeExecutableInfo. This can happen if the user sets the
   // Exported Symbols File in Build Settings, and leaves off the one symbol
-  // that Crashlytics needs, "__mh_execute_header" (wich is defined in mach-o/ldsyms.h as
+  // that Crashlytics needs, "__mh_execute_header" (which is defined in mach-o/ldsyms.h as
   // _MH_EXECUTE_SYM). From https://github.com/firebase/firebase-ios-sdk/issues/5020
   if (!self.appIDModel) {
     FIRCLSErrorLog(@"Crashlytics could not find the symbol for the app's main function and cannot "

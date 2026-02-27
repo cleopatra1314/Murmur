@@ -25,46 +25,82 @@ public final class DotLottieFile {
     try decompress(data: data, to: fileUrl)
   }
 
-  // MARK: Internal
+  // MARK: Public
 
   /// Definition for a single animation within a `DotLottieFile`
-  struct Animation {
-    let animation: LottieAnimation
-    let configuration: DotLottieConfiguration
+  public struct Animation {
+    public let animation: LottieAnimation
+    public let configuration: DotLottieConfiguration
   }
 
   /// List of `LottieAnimation` in the file
-  private(set) var animations: [Animation] = []
+  public private(set) var animations: [Animation] = []
+
+  // MARK: Internal
 
   /// Image provider for animations
-  private(set) var imageProvider: AnimationImageProvider?
+  private(set) var imageProvider: DotLottieImageProvider?
 
   /// Animations folder url
-  lazy var animationsUrl: URL = fileUrl.appendingPathComponent("\(DotLottieFile.animationsFolderName)")
+  ///
+  /// - Parameters:
+  ///  - version: version of .lottie file
+  func animationsUrl(for version: String?) -> URL {
+    switch Int(version ?? "1") ?? 1 {
+    case 2...:
+      fileUrl.appendingPathComponent("a")
+    default:
+      fileUrl.appendingPathComponent("animations")
+    }
+  }
 
   /// All files in animations folder
-  lazy var animationUrls: [URL] = FileManager.default.urls(for: animationsUrl) ?? []
+  ///
+  /// - Parameters:
+  ///  - version: version of .lottie file
+  func animationUrls(for version: String?) -> [URL] {
+    FileManager.default.urls(for: animationsUrl(for: version)) ?? []
+  }
 
   /// Images folder url
-  lazy var imagesUrl: URL = fileUrl.appendingPathComponent("\(DotLottieFile.imagesFolderName)")
+  ///
+  /// - Parameters:
+  ///  - version: version of .lottie file
+  func imagesUrl(for version: String?) -> URL {
+    switch Int(version ?? "1") ?? 1 {
+    case 2...:
+      fileUrl.appendingPathComponent("i")
+    default:
+      fileUrl.appendingPathComponent("images")
+    }
+  }
 
   /// All images in images folder
-  lazy var imageUrls: [URL] = FileManager.default.urls(for: imagesUrl) ?? []
+  ///
+  /// - Parameters:
+  ///  - version: version of .lottie file
+  func imageUrls(for version: String?) -> [URL] {
+    FileManager.default.urls(for: imagesUrl(for: version)) ?? []
+  }
 
   /// The `LottieAnimation` and `DotLottieConfiguration` for the given animation ID in this file
   func animation(for id: String? = nil) -> DotLottieFile.Animation? {
-    if let id = id {
-      return animations.first(where: { $0.configuration.id == id })
+    if let id {
+      animations.first(where: { $0.configuration.id == id })
     } else {
-      return animations.first
+      animations.first
     }
+  }
+
+  /// The `LottieAnimation` and `DotLottieConfiguration` for the given animation index in this file
+  func animation(at index: Int) -> DotLottieFile.Animation? {
+    guard index < animations.count else { return nil }
+    return animations[index]
   }
 
   // MARK: Private
 
   private static let manifestFileName = "manifest.json"
-  private static let animationsFolderName = "animations"
-  private static let imagesFolderName = "images"
 
   private let fileUrl: URL
 
@@ -96,15 +132,17 @@ public final class DotLottieFile {
 
   /// Loads file content to memory
   private func loadContent() throws {
-    imageProvider = DotLottieImageProvider(filepath: imagesUrl)
+    let manifest = try loadManifest()
 
-    animations = try loadManifest().animations.map { dotLottieAnimation in
-      let animation = try dotLottieAnimation.animation(url: animationsUrl)
+    imageProvider = DotLottieImageProvider(filepath: imagesUrl(for: manifest.version))
+
+    animations = try manifest.animations.map { dotLottieAnimation in
+      let animation = try dotLottieAnimation.animation(url: animationsUrl(for: manifest.version))
       let configuration = DotLottieConfiguration(
         id: dotLottieAnimation.id,
-        imageProvider: imageProvider,
         loopMode: dotLottieAnimation.loopMode,
-        speed: dotLottieAnimation.animationSpeed)
+        speed: dotLottieAnimation.animationSpeed,
+        dotLottieImageProvider: imageProvider)
 
       return DotLottieFile.Animation(
         animation: animation,
@@ -136,3 +174,11 @@ extension String {
     (self as NSString).deletingPathExtension
   }
 }
+
+// MARK: - DotLottieFile + Sendable
+
+// Mark `DotLottieFile` as `@unchecked Sendable` to allow it to be used when strict concurrency is enabled.
+// In the future, it may be necessary to make changes to the internal implementation of `DotLottieFile`
+// to make it truly thread-safe.
+// swiftlint:disable:next no_unchecked_sendable
+extension DotLottieFile: @unchecked Sendable { }

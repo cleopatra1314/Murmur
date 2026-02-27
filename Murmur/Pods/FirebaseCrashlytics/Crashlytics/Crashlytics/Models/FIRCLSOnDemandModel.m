@@ -20,6 +20,7 @@
 #import "Crashlytics/Crashlytics/Handlers/FIRCLSException.h"
 #import "Crashlytics/Crashlytics/Helpers/FIRCLSLogger.h"
 #include "Crashlytics/Crashlytics/Helpers/FIRCLSUtility.h"
+#import "Crashlytics/Crashlytics/Models/FIRCLSFileManager.h"
 #import "Crashlytics/Crashlytics/Models/FIRCLSOnDemandModel.h"
 #import "Crashlytics/Crashlytics/Private/FIRCLSOnDemandModel_Private.h"
 
@@ -38,7 +39,7 @@
 @property(nonatomic) double lastUpdated;
 @property(nonatomic) double currentStep;
 
-@property(nonatomic, strong) NSFileManager *fileManager;
+@property(nonatomic, strong) FIRCLSFileManager *fileManager;
 @property(nonatomic, strong) NSMutableArray *storedActiveReportPaths;
 
 @end
@@ -52,13 +53,15 @@
 static const double MAX_DELAY_SEC = 3600;
 static const double SEC_PER_MINUTE = 60;
 
-- (instancetype)initWithFIRCLSSettings:(FIRCLSSettings *)settings {
+- (instancetype)initWithFIRCLSSettings:(FIRCLSSettings *)settings
+                           fileManager:(FIRCLSFileManager *)fileManager {
   self = [super init];
   if (!self) {
     return nil;
   }
 
   _settings = settings;
+  _fileManager = fileManager;
 
   NSString *sdkBundleID = FIRCLSApplicationGetSDKBundleID();
   _operationQueue = [NSOperationQueue new];
@@ -74,7 +77,6 @@ static const double SEC_PER_MINUTE = 60;
 
   _lastUpdated = [NSDate timeIntervalSinceReferenceDate];
   _currentStep = -1;
-  _fileManager = [[NSFileManager alloc] init];
 
   self.storedActiveReportPaths = [NSMutableArray array];
 
@@ -89,7 +91,7 @@ static const double SEC_PER_MINUTE = 60;
              withDataCollectionEnabled:(BOOL)dataCollectionEnabled
             usingExistingReportManager:(FIRCLSExistingReportManager *)existingReportManager {
   // Record the exception model into a new report if there is unused on-demand quota. Otherwise,
-  // log the occurence but drop the event.
+  // log the occurrence but drop the event.
   @synchronized(self) {
     if ([self isQueueFull]) {
       FIRCLSDebugLog(@"No available on-demand quota, dropping report");
@@ -99,8 +101,7 @@ static const double SEC_PER_MINUTE = 60;
     }
 
     FIRCLSDataCollectionToken *dataCollectionToken = [FIRCLSDataCollectionToken validToken];
-    NSString *activeReportPath = FIRCLSExceptionRecordOnDemandModel(
-        exceptionModel, self.recordedOnDemandExceptionCount, self.droppedOnDemandExceptionCount);
+    NSString *activeReportPath = [self recordOnDemandExceptionWithModel:exceptionModel];
 
     if (!activeReportPath) {
       FIRCLSErrorLog(@"Error recording on-demand exception");
@@ -125,7 +126,7 @@ static const double SEC_PER_MINUTE = 60;
       } else {
         [self.storedActiveReportPaths insertObject:activeReportPath atIndex:0];
         if ([self.storedActiveReportPaths count] > FIRCLSMaxUnsentReports) {
-          [self.fileManager removeItemAtPath:[self.storedActiveReportPaths lastObject] error:nil];
+          [self.fileManager removeItemAtPath:[self.storedActiveReportPaths lastObject]];
           [self.storedActiveReportPaths removeLastObject];
           [self decrementRecordedExceptionCount];
           [self incrementDroppedExceptionCount];
@@ -174,6 +175,13 @@ static const double SEC_PER_MINUTE = 60;
 
 - (void)implementOnDemandUploadDelay:(int)delay {
   sleep(delay);
+}
+
+- (NSString *)recordOnDemandExceptionWithModel:(FIRExceptionModel *)exceptionModel {
+  BOOL shouldSuspendThread = self.settings.onDemandThreadSuspensionEnabled;
+  return FIRCLSExceptionRecordOnDemandModel(exceptionModel, self.recordedOnDemandExceptionCount,
+                                            self.droppedOnDemandExceptionCount,
+                                            shouldSuspendThread);
 }
 
 - (int)droppedOnDemandExceptionCount {

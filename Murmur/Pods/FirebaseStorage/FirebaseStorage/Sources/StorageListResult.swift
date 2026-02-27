@@ -14,47 +14,66 @@
 
 import Foundation
 
-import FirebaseStorageInternal
-
 /** Contains the prefixes and items returned by a `StorageReference.list()` call. */
+@available(iOS 13, tvOS 13, macOS 10.15, macCatalyst 13, watchOS 7, *)
 @objc(FIRStorageListResult) open class StorageListResult: NSObject {
   /**
-   * The prefixes (folders) returned by the `list()` operation.
-   *
-   * @return A list of prefixes (folders).
+   * The prefixes (folders) returned by a `list()` operation.
    */
   @objc public let prefixes: [StorageReference]
 
   /**
-   * Returns a token that can be used to resume a previous `list()` operation. `nil`
-   * indicates that there are no more results.
-   *
-   * @return A page token if more results are available.
+   * The objects (files) returned by a `list()` operation.
    */
   @objc public let items: [StorageReference]
 
   /**
-   * Returns a token that can be used to resume a previous `list()` operation. `nil`
+   * A token that can be used to resume a previous `list()` operation. `nil`
    * indicates that there are no more results.
-   *
-   * @return A page token if more results are available.
    */
   @objc public let pageToken: String?
 
   // MARK: - NSObject overrides
 
   @objc override open func copy() -> Any {
-    return StorageListResult(impl.copy() as! FIRIMPLStorageListResult)
+    return StorageListResult(withPrefixes: prefixes,
+                             items: items,
+                             pageToken: pageToken)
   }
 
   // MARK: - Internal APIs
 
-  internal let impl: FIRIMPLStorageListResult
+  convenience init(with dictionary: [String: Any], reference: StorageReference) {
+    var prefixes = [StorageReference]()
+    var items = [StorageReference]()
 
-  internal init(_ impl: FIRIMPLStorageListResult) {
-    self.impl = impl
-    prefixes = impl.prefixes.map { StorageReference($0) }
-    items = impl.items.map { StorageReference($0) }
-    pageToken = impl.pageToken
+    let rootReference = reference.root()
+    if let prefixEntries = dictionary["prefixes"] as? [String] {
+      for prefixEntry in prefixEntries {
+        var pathWithoutTrailingSlash = prefixEntry
+        if prefixEntry.hasSuffix("/") {
+          pathWithoutTrailingSlash = String(prefixEntry.dropLast())
+        }
+        prefixes.append(rootReference.child(pathWithoutTrailingSlash))
+      }
+    }
+
+    if let itemEntries = dictionary["items"] as? [[String: String]] {
+      for itemEntry in itemEntries {
+        if let item = itemEntry["name"] {
+          items.append(rootReference.child(item))
+        }
+      }
+    }
+    let pageToken = dictionary["nextPageToken"] as? String
+    self.init(withPrefixes: prefixes, items: items, pageToken: pageToken)
+  }
+
+  init(withPrefixes prefixes: [StorageReference],
+       items: [StorageReference],
+       pageToken: String?) {
+    self.prefixes = prefixes
+    self.items = items
+    self.pageToken = pageToken
   }
 }

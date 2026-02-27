@@ -56,8 +56,8 @@ NS_SWIFT_NAME(CrashlyticsReport)
  * Adds logging that is sent with your crash data. The logging does not appear  in the
  * system.log and is only visible in the Crashlytics dashboard.
  *
- * @param format Format of string
- * @param ... A comma-separated list of arguments to substitute into format
+ * @param format The format of the string, followed by a comma-separated list
+ * of arguments to substitute into the format.
  */
 - (void)logWithFormat:(NSString *)format, ... NS_FORMAT_FUNCTION(1, 2);
 
@@ -69,7 +69,8 @@ NS_SWIFT_NAME(CrashlyticsReport)
  * @param args Arguments to substitute into format
  */
 - (void)logWithFormat:(NSString *)format
-            arguments:(va_list)args NS_SWIFT_NAME(log(format:arguments:));
+            arguments:(va_list)args
+    __attribute__((__swift_name__("log(format:arguments:)")));  // Avoid `NS_SWIFT_NAME` (#9331).
 
 /**
  * Sets a custom key and value to be associated with subsequent fatal and non-fatal reports.

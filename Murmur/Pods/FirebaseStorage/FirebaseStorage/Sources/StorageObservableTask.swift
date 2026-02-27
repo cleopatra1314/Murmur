@@ -14,60 +14,160 @@
 
 import Foundation
 
-import FirebaseStorageInternal
-
 /**
- * Extends FIRStorageTask to provide observable semantics such as adding and removing observers.
- * Observers produce a FIRStorageHandle, which is used to keep track of and remove specific
+ * An extended `StorageTask` providing observable semantics that can be used for responding to changes
+ * in task state.
+ *
+ * Observers produce a `StorageHandle`, which is used to keep track of and remove specific
  * observers at a later date.
- * This class is currently not thread safe and can only be called on the main thread.
  */
+@available(iOS 13, tvOS 13, macOS 10.15, macCatalyst 13, watchOS 7, *)
 @objc(FIRStorageObservableTask) open class StorageObservableTask: StorageTask {
   /**
    * Observes changes in the upload status: Resume, Pause, Progress, Success, and Failure.
-   * @param status The StorageTaskStatus change to observe.
-   * @param handler A callback that fires every time the status event occurs,
-   * returns a StorageTaskSnapshot containing the state of the task.
-   * @return A task handle that can be used to remove the observer at a later date.
+   * - Parameters:
+   *   - status: The `StorageTaskStatus` change to observe.
+   *   - handler: A callback that fires every time the status event occurs,
+   *        containing a `StorageTaskSnapshot` describing task state.
+   * - Returns: A task handle that can be used to remove the observer at a later date.
    */
   @objc(observeStatus:handler:) @discardableResult
   open func observe(_ status: StorageTaskStatus,
                     handler: @escaping (StorageTaskSnapshot) -> Void) -> String {
-    return (impl as! FIRIMPLStorageObservableTask)
-      .observe(FIRIMPLStorageTaskStatus(rawValue: status.rawValue)!) { snapshot in
-        handler(StorageTaskSnapshot(impl: snapshot, task: StorageTask(impl: snapshot.task)))
-      }
-  }
+    let callback = handler
 
-//  - (FIRStorageHandle)observeStatus:(FIRIMPLStorageTaskStatus)status
-//                            handler:(void (^)(FIRIMPLStorageTaskSnapshot *snapshot))handler;
+    // Note: self.snapshot is synchronized
+    let snapshot = self.snapshot
+
+    // TODO: use an increasing counter instead of a random UUID
+    let uuidString = updateHandlerDictionary(for: status, with: callback)
+    if let handlerDictionary = handlerDictionaries[status] {
+      switch status {
+      case .pause:
+        if state == .pausing || state == .paused {
+          fire(handlers: handlerDictionary, snapshot: snapshot)
+        }
+      case .resume:
+        if state == .resuming || state == .running {
+          fire(handlers: handlerDictionary, snapshot: snapshot)
+        }
+      case .progress:
+        if state == .running || state == .progress {
+          fire(handlers: handlerDictionary, snapshot: snapshot)
+        }
+      case .success:
+        if state == .success {
+          fire(handlers: handlerDictionary, snapshot: snapshot)
+        }
+      case .failure:
+        if state == .failed || state == .failing {
+          fire(handlers: handlerDictionary, snapshot: snapshot)
+        }
+      case .unknown: fatalError("Invalid observer status requested, use one " +
+          "of: Pause, Resume, Progress, Complete, or Failure")
+      }
+    }
+    objc_sync_enter(StorageObservableTask.self)
+    handleToStatusMap[uuidString] = status
+    objc_sync_exit(StorageObservableTask.self)
+
+    return uuidString
+  }
 
   /**
    * Removes the single observer with the provided handle.
-   * @param handle The handle of the task to remove.
+   * - Parameter handle: The handle of the task to remove.
    */
   @objc(removeObserverWithHandle:) open func removeObserver(withHandle handle: String) {
-    (impl as! FIRIMPLStorageObservableTask).removeObserver(withHandle: handle)
+    if let status = handleToStatusMap[handle] {
+      objc_sync_enter(StorageObservableTask.self)
+      handlerDictionaries[status]?.removeValue(forKey: handle)
+      handleToStatusMap.removeValue(forKey: handle)
+      objc_sync_exit(StorageObservableTask.self)
+    }
   }
 
   /**
    * Removes all observers for a single status.
-   * @param status A StorageTaskStatus to remove listeners for.
+   * - Parameter status: A `StorageTaskStatus` to remove all listeners for.
    */
   @objc(removeAllObserversForStatus:)
   open func removeAllObservers(for status: StorageTaskStatus) {
-    (impl as! FIRIMPLStorageObservableTask)
-      .removeAllObservers(for: FIRIMPLStorageTaskStatus(rawValue: status.rawValue)!)
+    if let handlerDictionary = handlerDictionaries[status] {
+      objc_sync_enter(StorageObservableTask.self)
+      for (key, _) in handlerDictionary {
+        handleToStatusMap.removeValue(forKey: key)
+      }
+      handlerDictionaries[status]?.removeAll()
+      objc_sync_exit(StorageObservableTask.self)
+    }
   }
 
   /**
    * Removes all observers.
    */
   @objc open func removeAllObservers() {
-    (impl as! FIRIMPLStorageObservableTask).removeAllObservers()
+    objc_sync_enter(StorageObservableTask.self)
+    for (status, _) in handlerDictionaries {
+      handlerDictionaries[status]?.removeAll()
+    }
+    handleToStatusMap.removeAll()
+    objc_sync_exit(StorageObservableTask.self)
   }
 
-  internal init(impl: FIRIMPLStorageObservableTask) {
-    super.init(impl: impl)
+  // MARK: - Private Handler Dictionaries
+
+  var handlerDictionaries: [StorageTaskStatus: [String: (StorageTaskSnapshot) -> Void]]
+  var handleToStatusMap: [String: StorageTaskStatus]
+
+  /**
+   * The file to download to or upload from
+   */
+  let fileURL: URL?
+
+  // MARK: - Internal Implementations
+
+  init(reference: StorageReference,
+       queue: DispatchQueue,
+       file: URL?) {
+    handlerDictionaries = [
+      .resume: [String: (StorageTaskSnapshot) -> Void](),
+      .pause: [String: (StorageTaskSnapshot) -> Void](),
+      .progress: [String: (StorageTaskSnapshot) -> Void](),
+      .success: [String: (StorageTaskSnapshot) -> Void](),
+      .failure: [String: (StorageTaskSnapshot) -> Void](),
+    ]
+    handleToStatusMap = [:]
+    fileURL = file
+    super.init(reference: reference, queue: queue)
+  }
+
+  func updateHandlerDictionary(for status: StorageTaskStatus,
+                               with handler: @escaping ((StorageTaskSnapshot) -> Void))
+    -> String {
+    // TODO: use an increasing counter instead of a random UUID
+    let uuidString = NSUUID().uuidString
+    objc_sync_enter(StorageObservableTask.self)
+    handlerDictionaries[status]?[uuidString] = handler
+    objc_sync_exit(StorageObservableTask.self)
+    return uuidString
+  }
+
+  func fire(for status: StorageTaskStatus, snapshot: StorageTaskSnapshot) {
+    if let observerDictionary = handlerDictionaries[status] {
+      fire(handlers: observerDictionary, snapshot: snapshot)
+    }
+  }
+
+  func fire(handlers: [String: (StorageTaskSnapshot) -> Void],
+            snapshot: StorageTaskSnapshot) {
+    objc_sync_enter(StorageObservableTask.self)
+    let enumeration = handlers.enumerated()
+    objc_sync_exit(StorageObservableTask.self)
+    for (_, handler) in enumeration {
+      reference.storage.callbackQueue.async {
+        handler.value(snapshot)
+      }
+    }
   }
 }
