@@ -7,7 +7,6 @@
 
 import Foundation
 import UIKit
-import FirebaseFirestoreSwift
 import FirebaseFirestore
 import SnapKit
 

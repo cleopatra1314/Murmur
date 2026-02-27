@@ -9,7 +9,6 @@ import Foundation
 import UIKit
 import FirebaseFirestore
 import CoreLocation
-import FirebaseFirestoreSwift
 
 struct Murmurs: Codable, Identifiable {
 //    var id: ObjectIdentifier

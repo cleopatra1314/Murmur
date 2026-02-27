@@ -8,7 +8,6 @@
 import UIKit
 import SnapKit
 import FirebaseFirestore
-import FirebaseFirestoreSwift
 import FirebaseAuth
 
 class ChatRoomViewController: UIViewController {

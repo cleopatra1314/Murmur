@@ -1194,28 +1194,6 @@ PODS:
   - BoringSSL-GRPC/Implementation (0.0.37):
     - BoringSSL-GRPC/Interface (= 0.0.37)
   - BoringSSL-GRPC/Interface (0.0.37)
-  - Firebase/Analytics (11.15.0):
-    - Firebase/Core
-  - Firebase/Auth (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseAuth (~> 11.15.0)
-  - Firebase/Core (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseAnalytics (~> 11.15.0)
-  - Firebase/CoreOnly (11.15.0):
-    - FirebaseCore (~> 11.15.0)
-  - Firebase/Crashlytics (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseCrashlytics (~> 11.15.0)
-  - Firebase/Database (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseDatabase (~> 11.15.0)
-  - Firebase/Firestore (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseFirestore (~> 11.15.0)
-  - Firebase/Storage (11.15.0):
-    - Firebase/CoreOnly
-    - FirebaseStorage (~> 11.15.0)
   - FirebaseAnalytics (11.15.0):
     - FirebaseAnalytics/Default (= 11.15.0)
     - FirebaseCore (~> 11.15.0)
@@ -1514,13 +1492,12 @@ PODS:
   - Toast-Swift (5.0.1)
 
 DEPENDENCIES:
-  - Firebase/Analytics
-  - Firebase/Auth
-  - Firebase/Core
-  - Firebase/Crashlytics
-  - Firebase/Database
-  - Firebase/Firestore
-  - Firebase/Storage
+  - FirebaseAnalytics
+  - FirebaseAuth
+  - FirebaseCrashlytics
+  - FirebaseDatabase
+  - FirebaseFirestore
+  - FirebaseStorage
   - IQKeyboardManagerSwift
   - Kingfisher (~> 7.0)
   - lottie-ios
@@ -1531,7 +1508,6 @@ SPEC REPOS:
   trunk:
     - abseil
     - BoringSSL-GRPC
-    - Firebase
     - FirebaseAnalytics
     - FirebaseAppCheckInterop
     - FirebaseAuth
@@ -1576,7 +1552,6 @@ SPEC REPOS:
 SPEC CHECKSUMS:
   abseil: a05cc83bf02079535e17169a73c5be5ba47f714b
   BoringSSL-GRPC: dded2a44897e45f28f08ae87a55ee4bcd19bc508
-  Firebase: d99ac19b909cd2c548339c2241ecd0d1599ab02e
   FirebaseAnalytics: 6433dfd311ba78084fc93bdfc145e8cb75740eae
   FirebaseAppCheckInterop: 06fe5a3799278ae4667e6c432edd86b1030fa3df
   FirebaseAuth: a6575e5fbf46b046c58dc211a28a5fbdd8d4c83b
@@ -1618,6 +1593,6 @@ SPEC CHECKSUMS:
   SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
   Toast-Swift: 9b6a70f28b3bf0b96c40d46c0c4b9d6639846711
 
-PODFILE CHECKSUM: 6ed32650e3913d9736f6325de587bbdf1f5abd55
+PODFILE CHECKSUM: 1a4cd2801742a7ef07508a96a899e6f578477dac
 
 COCOAPODS: 1.16.2

@@ -6,8 +6,8 @@
 //
 
 import Foundation
-import Firebase
-import FirebaseFirestoreSwift
+import FirebaseCore
+import FirebaseFirestore
 
 class FirebaseManager {
     

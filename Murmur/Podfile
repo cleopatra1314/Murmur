@@ -1,33 +1,45 @@
-# Uncomment the next line to define a global platform for your project
 platform :ios, '13.0'
 
 target 'Murmur' do
-  # Comment the next line if you don't want to use dynamic frameworks
   use_frameworks!
 
+  # Firebase 核心與功能
+  pod 'FirebaseAnalytics'
+  pod 'FirebaseAuth'
+  pod 'FirebaseFirestore'
+  pod 'FirebaseStorage'
+  pod 'FirebaseDatabase'
+  pod 'FirebaseCrashlytics'
+
+
+  # 其他套件
   pod 'SnapKit', '~> 5.6.0'
-
-  pod 'Firebase/Core'
-  pod 'Firebase/Auth'
-  pod 'Firebase/Firestore'
-  pod 'Firebase/Storage'
-  pod 'Firebase/Database'
-  pod 'Firebase/Crashlytics'
-  pod 'Firebase/Analytics'
-
   pod 'IQKeyboardManagerSwift'
   pod 'Kingfisher', '~> 7.0'
   pod 'lottie-ios'
   pod 'Toast-Swift', '~> 5.0.1'
 
-
-  # Pods for Murmur
-
 end
 
+# 所有的後處理邏輯都寫在這個唯一的 post_install 區塊內
 post_install do |installer|
-  installer.pods_project.build_configurations.each do |config|
-    config.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'arm64'
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      
+      # 1. 統一部署版本，減少模組不相容導致的 Darwin 錯誤
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+      
+      # 2. 移除手動排除架構的設定（這通常是 M1/M2 Mac 報錯的主因）
+      # 我們讓 Xcode 自動處理架構，不要手動排除 arm64
+      config.build_settings.delete 'EXCLUDED_ARCHS[sdk=iphonesimulator*]'
+      
+      # 3. 確保模組化編譯環境乾淨
+      config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      
+      # 4. 針對 Firebase 這種大型庫，有時需要這行來正確連結
+      config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
+      config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
+      
+    end
   end
 end
-

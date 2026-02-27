@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		739DA5DA2369A38FC64E22ED /* Pods_Murmur.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9AD735DDDCD581ABB13A708D /* Pods_Murmur.framework */; };
 		C8120E552A6CCB640060D883 /* HighlightButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8120E542A6CCB640060D883 /* HighlightButton.swift */; };
 		C813439A2A47E5D700F685F8 /* UIViewController_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81343992A47E5D700F685F8 /* UIViewController_Extension.swift */; };
 		C81F6D272AA39CB1002C21F5 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C81F6D262AA39CB1002C21F5 /* WidgetKit.framework */; };
@@ -25,11 +26,6 @@
 		C8212C602A5EBE6C006D2073 /* PostDetailsPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */; };
 		C8212C622A5EC4FC006D2073 /* TagCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C612A5EC4FC006D2073 /* TagCollectionViewCell.swift */; };
 		C82687442A4EC0F500237D68 /* SettingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C82687432A4EC0F500237D68 /* SettingViewController.swift */; };
-		C82F3E4D2EDD841F00768C74 /* FirebaseAI in Frameworks */ = {isa = PBXBuildFile; productRef = C82F3E4C2EDD841F00768C74 /* FirebaseAI */; };
-		C82F3E4F2EDD841F00768C74 /* FirebaseAILogic in Frameworks */ = {isa = PBXBuildFile; productRef = C82F3E4E2EDD841F00768C74 /* FirebaseAILogic */; };
-		C82F3E512EDD841F00768C74 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = C82F3E502EDD841F00768C74 /* FirebaseAnalytics */; };
-		C82F3E532EDD841F00768C74 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = C82F3E522EDD841F00768C74 /* FirebaseAnalyticsCore */; };
-		C82F3E552EDD841F00768C74 /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = C82F3E542EDD841F00768C74 /* FirebaseAnalyticsIdentitySupport */; };
 		C831F7C62A4592AA004A9A6F /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C831F7C52A4592AA004A9A6F /* ChatViewController.swift */; };
 		C831F7C82A459CAC004A9A6F /* ChatRoomTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C831F7C72A459CAC004A9A6F /* ChatRoomTableViewCell.swift */; };
 		C83CFAE62A6E5A78000AC6DB /* FirebaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C83CFAE52A6E5A78000AC6DB /* FirebaseManager.swift */; };
@@ -89,16 +85,12 @@
 		C8CE20702A640FDE00448A99 /* TagCollecionCell1.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CE206F2A640FDE00448A99 /* TagCollecionCell1.swift */; };
 		C8CE20722A643A1D00448A99 /* TagCollectionViewFlowLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CE20712A643A1D00448A99 /* TagCollectionViewFlowLayout.swift */; };
 		C8CEADD32A4F2772006163EB /* CustomTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8CEADD22A4F2772006163EB /* CustomTabBarController.swift */; };
-		C8E497C32EDD486D00DAC216 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497C22EDD486D00DAC216 /* Lottie */; };
-		C8E497C82EDD488F00DAC216 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497C72EDD488F00DAC216 /* SnapKit */; };
-		C8E497CD2EDD4ADA00DAC216 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C8E497CC2EDD4ADA00DAC216 /* Kingfisher */; };
 		C8F041EA2A4B3D6F0044BE9C /* FootPrintViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041E92A4B3D6F0044BE9C /* FootPrintViewController.swift */; };
 		C8F041EC2A4B41180044BE9C /* PostsCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041EB2A4B41180044BE9C /* PostsCollectionViewCell.swift */; };
 		C8F041EE2A4B49310044BE9C /* ScrollTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041ED2A4B49310044BE9C /* ScrollTableViewCell.swift */; };
 		C8F041F12A4B72E20044BE9C /* CALayer_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F041F02A4B72E20044BE9C /* CALayer_Extension.swift */; };
 		C8F5B3152A41B6E200478D2E /* MeAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8F5B3142A41B6E200478D2E /* MeAnnotation.swift */; };
 		C8FF7BD82A55543E00E18616 /* SelfSizingTableView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8FF7BD72A55543E00E18616 /* SelfSizingTableView.swift */; };
-		DC450CD07D10418D1E75917C /* Pods_Murmur.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,7 +118,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Murmur.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		06212F8356E2EC5352217191 /* Pods-Murmur.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murmur.debug.xcconfig"; path = "Target Support Files/Pods-Murmur/Pods-Murmur.debug.xcconfig"; sourceTree = "<group>"; };
+		451B9657646684E9AEB9481F /* Pods-Murmur.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murmur.release.xcconfig"; path = "Target Support Files/Pods-Murmur/Pods-Murmur.release.xcconfig"; sourceTree = "<group>"; };
+		9AD735DDDCD581ABB13A708D /* Pods_Murmur.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Murmur.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		C8120E542A6CCB640060D883 /* HighlightButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HighlightButton.swift; sourceTree = SOURCE_ROOT; };
 		C81343992A47E5D700F685F8 /* UIViewController_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIViewController_Extension.swift; sourceTree = "<group>"; };
 		C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PetStatusWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -213,8 +207,6 @@
 		C8F041F02A4B72E20044BE9C /* CALayer_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CALayer_Extension.swift; path = Murmur/Extensions/CALayer_Extension.swift; sourceTree = SOURCE_ROOT; };
 		C8F5B3142A41B6E200478D2E /* MeAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeAnnotation.swift; sourceTree = "<group>"; };
 		C8FF7BD72A55543E00E18616 /* SelfSizingTableView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelfSizingTableView.swift; sourceTree = "<group>"; };
-		D51D7A4E17E030FDC9A09813 /* Pods-Murmur.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murmur.release.xcconfig"; path = "Target Support Files/Pods-Murmur/Pods-Murmur.release.xcconfig"; sourceTree = "<group>"; };
-		E9C8B595076B3945BA1BAAC2 /* Pods-Murmur.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Murmur.debug.xcconfig"; path = "Target Support Files/Pods-Murmur/Pods-Murmur.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -231,15 +223,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C82F3E512EDD841F00768C74 /* FirebaseAnalytics in Frameworks */,
-				C82F3E4F2EDD841F00768C74 /* FirebaseAILogic in Frameworks */,
-				C82F3E552EDD841F00768C74 /* FirebaseAnalyticsIdentitySupport in Frameworks */,
-				C82F3E4D2EDD841F00768C74 /* FirebaseAI in Frameworks */,
-				C8E497CD2EDD4ADA00DAC216 /* Kingfisher in Frameworks */,
-				DC450CD07D10418D1E75917C /* Pods_Murmur.framework in Frameworks */,
-				C8E497C82EDD488F00DAC216 /* SnapKit in Frameworks */,
-				C8E497C32EDD486D00DAC216 /* Lottie in Frameworks */,
-				C82F3E532EDD841F00768C74 /* FirebaseAnalyticsCore in Frameworks */,
+				739DA5DA2369A38FC64E22ED /* Pods_Murmur.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -249,9 +233,9 @@
 		37FF0A8CEE831EE25FAFCB7C /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				BFED62B540DE4FED81F92323 /* Pods_Murmur.framework */,
 				C81F6D262AA39CB1002C21F5 /* WidgetKit.framework */,
 				C81F6D282AA39CB1002C21F5 /* SwiftUI.framework */,
+				9AD735DDDCD581ABB13A708D /* Pods_Murmur.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -259,8 +243,8 @@
 		C363AD4F805F687B9333EE1A /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				E9C8B595076B3945BA1BAAC2 /* Pods-Murmur.debug.xcconfig */,
-				D51D7A4E17E030FDC9A09813 /* Pods-Murmur.release.xcconfig */,
+				06212F8356E2EC5352217191 /* Pods-Murmur.debug.xcconfig */,
+				451B9657646684E9AEB9481F /* Pods-Murmur.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -461,14 +445,14 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = C8C72C342A39DA360025E693 /* Build configuration list for PBXNativeTarget "Murmur" */;
 			buildPhases = (
-				F748ACBFE787A5DC9AB88189 /* [CP] Check Pods Manifest.lock */,
+				FE7A7A6D2508A30B9A950CF8 /* [CP] Check Pods Manifest.lock */,
 				C8FF94042A3AA49600B632EF /* ShellScript */,
 				C8C72C1C2A39DA350025E693 /* Sources */,
 				C8C72C1D2A39DA350025E693 /* Frameworks */,
 				C8C72C1E2A39DA350025E693 /* Resources */,
-				B7DB7766A9F540016EB5A24E /* [CP] Embed Pods Frameworks */,
 				C8F2A8742A6A21CF0065314C /* ShellScript */,
 				C81F6D3A2AA39CB2002C21F5 /* Embed Foundation Extensions */,
+				BC550CA11734621F4F32E085 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -476,16 +460,6 @@
 				C81F6D382AA39CB2002C21F5 /* PBXTargetDependency */,
 			);
 			name = Murmur;
-			packageProductDependencies = (
-				C8E497C22EDD486D00DAC216 /* Lottie */,
-				C8E497C72EDD488F00DAC216 /* SnapKit */,
-				C8E497CC2EDD4ADA00DAC216 /* Kingfisher */,
-				C82F3E4C2EDD841F00768C74 /* FirebaseAI */,
-				C82F3E4E2EDD841F00768C74 /* FirebaseAILogic */,
-				C82F3E502EDD841F00768C74 /* FirebaseAnalytics */,
-				C82F3E522EDD841F00768C74 /* FirebaseAnalyticsCore */,
-				C82F3E542EDD841F00768C74 /* FirebaseAnalyticsIdentitySupport */,
-			);
 			productName = Murmur;
 			productReference = C8C4DD4D2A3AC1F60037B4F5 /* Murmur.app */;
 			productType = "com.apple.product-type.application";
@@ -517,12 +491,6 @@
 				Base,
 			);
 			mainGroup = C8C72C172A39DA350025E693;
-			packageReferences = (
-				C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */,
-				C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */,
-				C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */,
-				C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
-			);
 			productRefGroup = C8C72C172A39DA350025E693;
 			projectDirPath = "";
 			projectRoot = "";
@@ -561,7 +529,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		B7DB7766A9F540016EB5A24E /* [CP] Embed Pods Frameworks */ = {
+		BC550CA11734621F4F32E085 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -569,13 +537,9 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Murmur/Pods-Murmur-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
-			inputPaths = (
-			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Murmur/Pods-Murmur-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -619,7 +583,7 @@
 			shellPath = /bin/sh;
 			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nif [[ \"$(uname -m)\" == arm64 ]]; then\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"warning: SwiftLint not installed, download from https://github.com/realm/SwiftLint\"\nfi\n";
 		};
-		F748ACBFE787A5DC9AB88189 /* [CP] Check Pods Manifest.lock */ = {
+		FE7A7A6D2508A30B9A950CF8 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -925,7 +889,7 @@
 		};
 		C8C72C352A39DA360025E693 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E9C8B595076B3945BA1BAAC2 /* Pods-Murmur.debug.xcconfig */;
+			baseConfigurationReference = 06212F8356E2EC5352217191 /* Pods-Murmur.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -935,6 +899,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 8MUTKC7BV7;
+				EXCLUDED_ARCHS = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Murmur/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Access to the camera allows you to take photos for Murmur posts or profile.";
@@ -970,7 +935,7 @@
 		};
 		C8C72C362A39DA360025E693 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D51D7A4E17E030FDC9A09813 /* Pods-Murmur.release.xcconfig */;
+			baseConfigurationReference = 451B9657646684E9AEB9481F /* Pods-Murmur.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -1043,84 +1008,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 12.6.0;
-			};
-		};
-		C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 4.5.2;
-			};
-		};
-		C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.7.1;
-			};
-		};
-		C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 8.6.2;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		C82F3E4C2EDD841F00768C74 /* FirebaseAI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAI;
-		};
-		C82F3E4E2EDD841F00768C74 /* FirebaseAILogic */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAILogic;
-		};
-		C82F3E502EDD841F00768C74 /* FirebaseAnalytics */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalytics;
-		};
-		C82F3E522EDD841F00768C74 /* FirebaseAnalyticsCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalyticsCore;
-		};
-		C82F3E542EDD841F00768C74 /* FirebaseAnalyticsIdentitySupport */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C82F3E4B2EDD841F00768C74 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAnalyticsIdentitySupport;
-		};
-		C8E497C22EDD486D00DAC216 /* Lottie */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C8E497B82EDD3CB300DAC216 /* XCRemoteSwiftPackageReference "lottie-ios" */;
-			productName = Lottie;
-		};
-		C8E497C72EDD488F00DAC216 /* SnapKit */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C8E497C62EDD488F00DAC216 /* XCRemoteSwiftPackageReference "SnapKit" */;
-			productName = SnapKit;
-		};
-		C8E497CC2EDD4ADA00DAC216 /* Kingfisher */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = C8E497CB2EDD4ADA00DAC216 /* XCRemoteSwiftPackageReference "Kingfisher" */;
-			productName = Kingfisher;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C8C72C182A39DA350025E693 /* Project object */;
 }
