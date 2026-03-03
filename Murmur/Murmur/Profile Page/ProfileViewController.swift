@@ -14,6 +14,7 @@ import SwiftUI
 
 class ProfileViewController: UIViewController {
     
+    private let viewModel = ProfileViewModel()
     var choosedPortraitFromAlbum: UIImage?
     
     var scrollToFootPrintPage = false {
@@ -23,11 +24,6 @@ class ProfileViewController: UIViewController {
     }
     
     var selectedSegmentButton: UIButton?
-    var userData: Users? {
-        didSet {
-            profileTableView.reloadData()
-        }
-    }
     
     let popupView: PostDetailsPopupView = {
         let popupView = PostDetailsPopupView()
@@ -78,7 +74,21 @@ class ProfileViewController: UIViewController {
         blurView.bounds = self.view.bounds
         popupView.bounds = CGRect(x: 0, y: 0, width: self.view.bounds.width*0.9, height: self.view.bounds.height*0.85)
         
-        fetchUserData()
+        // 2. 訂閱 ViewModel 的更新 (Binding)
+        setupBindings()
+        
+        // 3. 開始抓取資料
+        viewModel.loadData()
+        
+    }
+    
+    private func setupBindings() {
+        // 當 ViewModel 抓到資料後，會執行這段代碼
+        viewModel.didUpdateUserData = { [weak self] user in
+            // 在這裡你已經拿到 user 物件了，用來單換頭貼照片？
+            // 剩下的就是 reloadTableView
+            self?.profileTableView.reloadData()
+        }
     }
     
     
@@ -91,22 +101,6 @@ class ProfileViewController: UIViewController {
         
     }
     
-    private func fetchUserData() {
-        database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
-            guard let documentSnapshot else {
-                print("documentSnapshot is nil.")
-                return
-            }
-            
-            do {
-                let user = try documentSnapshot.data(as: Users.self)
-                self.userData = user
-            } catch {
-                print("Error: ", error)
-            }
-
-        }
-    }
     
     private func layoutBackground() {
         [backgroundImageView, backgroundView].forEach { subview in
@@ -134,13 +128,6 @@ class ProfileViewController: UIViewController {
         
         self.view.addSubview(profileTableView)
         
-//        profileTableView.snp.makeConstraints { make in
-//            make.top.equalTo(self.view.safeAreaLayoutGuide)
-//            make.leading.equalTo(self.view.safeAreaLayoutGuide)
-//            make.trailing.equalTo(self.view.safeAreaLayoutGuide)
-//            make.bottom.equalTo(self.view.safeAreaLayoutGuide)
-//        }
-        
         profileTableView.snp.makeConstraints { make in
             make.leading.trailing.equalTo(self.view)
             make.top.bottom.equalTo(self.view.safeAreaLayoutGuide)
@@ -158,7 +145,7 @@ class ProfileViewController: UIViewController {
 
         // 建立一個 UIAlertController 的實體
         // 設定 UIAlertController 的標題與樣式為 動作清單 (actionSheet)
-        let imagePickerAlertController = UIAlertController(title: "上傳圖片", message: "請選擇要上傳的圖片", preferredStyle: .actionSheet)
+        let imagePickerAlertController = UIAlertController(title: "更改頭貼", message: "請選擇要上傳的圖片", preferredStyle: .actionSheet)
 
         // 建立三個 UIAlertAction 的實體
         // 新增 UIAlertAction 在 UIAlertController actionSheet 的 動作 (action) 與標題
@@ -169,8 +156,12 @@ class ProfileViewController: UIViewController {
 
                 // 如果可以，指定 UIImagePickerController 的照片來源為 照片圖庫 (.photoLibrary)，並 present UIImagePickerController
                 imagePickerController.sourceType = .photoLibrary
-                self.present(imagePickerController, animated: true, completion: nil)
+                self.present(imagePickerController, animated: true) {
+                    
+                }
             }
+            
+            
         }
 //        let imageFromCameraAction = UIAlertAction(title: "相機", style: .default) { (void) in
 //
@@ -197,6 +188,18 @@ class ProfileViewController: UIViewController {
         // 當使用者按下 uploadBtnAction 時會 present 剛剛建立好的三個 UIAlertAction 動作與
         present(imagePickerAlertController, animated: true, completion: nil)
         
+    }
+    
+    private func presentSettingSheet() {
+        let settingVC = SettingViewController()
+        
+        if let sheet = settingVC.sheetPresentationController {
+            sheet.detents = [.custom(resolver: { _ in 220 })]
+            sheet.preferredCornerRadius = 80
+            sheet.prefersGrabberVisible = true
+        }
+        
+        self.present(settingVC, animated: true)
     }
     
 }
@@ -238,36 +241,26 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
             let cell = ProfileTableViewCell()
             cell.backgroundColor = .clear
             
-            let portrait = userData?.userPortrait
+            
+            
+            let portrait = viewModel.userData?.userPortrait
             if portrait == nil || portrait == ""{
                 cell.profileImageView.image = UIImage(named: "User1Portrait.png")
             } else {
                 cell.profileImageView.kf.setImage(with: URL(string: portrait!))
             }
             
-            cell.userNameLabel.text = userData?.userName
-            cell.murmurLabel.text = userData?.murmur ?? "🖋️"
-            cell.layoutView()
-            cell.selectionStyle = .none
+            cell.configure(with: viewModel.userData, localImage: choosedPortraitFromAlbum)
             
-            cell.settingClosure = { cell in
-                let settingViewController = SettingViewController()
-                if let sheetPresentationController = settingViewController.sheetPresentationController {
-                    sheetPresentationController.detents = [.custom(resolver: { context in 220 })]
-                    sheetPresentationController.preferredCornerRadius = 80
-                    // 顯示下拉的灰色長條
-                    sheetPresentationController.prefersGrabberVisible = true
-                }
-                self.present(settingViewController, animated: true, completion: nil)
+            
+            cell.settingClosure = { [weak self] _ in
+                self?.presentSettingSheet()
             }
             
             cell.changePortraitClosure = { cell in
                 self.changePortraitFromAlbum(cell: cell)
-                
-//                cell.profileImageView.image = self.choosedPortraitFromAlbum?.image
-//                cell.profileImageView.isHidden = false
-//                cell.profileView.isHidden = true
             }
+            
             if let picture = self.choosedPortraitFromAlbum {
                 cell.profileImageView.image = picture
             }
@@ -370,56 +363,67 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
         
 //        presentCancelAlert(message: "確定要更換頭貼嗎？", viewController: self)
 //        showAlert(title: "", message: "確定要更換頭貼嗎？", viewController: self)
-        
-        var selectedImageFromPicker: UIImage?
-          
-        // 可以自動產生一組獨一無二的 ID 號碼，方便等一下上傳圖片的命名
-        let uniqueString = NSUUID().uuidString
+        let imagePickConfirmAlertController = UIAlertController(title: "已選擇一張照片", message: "確定要更改頭貼嗎？", preferredStyle: .actionSheet)
+        let confirmAction = UIAlertAction(title: "確定", style: .default) { (void) in
+            var selectedImageFromPicker: UIImage?
+              
+            // 可以自動產生一組獨一無二的 ID 號碼，方便等一下上傳圖片的命名
+            let uniqueString = NSUUID().uuidString
 
-        if let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
-//            presentCancelAlert(message: "確定要更換頭貼嗎？", viewController: self)
-            
-            // 在此處理選取的照片
-            self.choosedPortraitFromAlbum = selectedImage
-            profileTableView.reloadData()
-            
-            // Upload to fireStorage
-            uploadPhoto(image: selectedImage) { result in
-                switch result {
-                    
-                case .success(let url):
-                    
-                    // url 轉 string
-                    let selectedImageUrlString = url.absoluteString
-                    
-                    // modify firebase data
-                    database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
+            if let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
+    //            presentCancelAlert(message: "確定要更換頭貼嗎？", viewController: self)
+                
+                // 在此處理選取的照片
+                self.choosedPortraitFromAlbum = selectedImage
+                self.profileTableView.reloadData()
+                
+                // Upload to fireStorage
+                self.uploadPhoto(image: selectedImage) { result in
+                    switch result {
                         
-                        guard let documentSnapshot,
-                              documentSnapshot.exists,
-                              var user = try? documentSnapshot.data(as: Users.self)
-                        else {
-                            return
+                    case .success(let url):
+                        
+                        // url 轉 string
+                        let selectedImageUrlString = url.absoluteString
+                        
+                        // modify firebase data
+                        database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
+                            
+                            guard let documentSnapshot,
+                                  documentSnapshot.exists,
+                                  var user = try? documentSnapshot.data(as: Users.self)
+                            else {
+                                return
+                            }
+                            
+                            user.userPortrait = selectedImageUrlString
+                            
+                            // 修改 firebase 上大頭貼資料
+                            do {
+                                try database.collection("userTest").document(currentUserUID).setData(from: user)
+                            } catch {
+                                print(error)
+                            }
                         }
                         
-                        user.userPortrait = selectedImageUrlString
+                    case .failure(let error):
+                        print(error)
                         
-                        // 修改 firebase 上大頭貼資料
-                        do {
-                            try database.collection("userTest").document(currentUserUID).setData(from: user)
-                        } catch {
-                            print(error)
-                        }
                     }
-                    
-                case .failure(let error):
-                    print(error)
-                    
                 }
+                
             }
             
         }
+        self.dismiss(animated: true, completion: nil)
         
-        dismiss(animated: true, completion: nil)
+        let cancelAction = UIAlertAction(title: "取消", style: .cancel) { (void) in
+            imagePickConfirmAlertController.dismiss(animated: true, completion: nil)
+        }
+        imagePickConfirmAlertController.addAction(confirmAction)
+        imagePickConfirmAlertController.addAction(cancelAction)
+        self.present(imagePickConfirmAlertController, animated: true, completion: nil)
+        
+        
     }
 }

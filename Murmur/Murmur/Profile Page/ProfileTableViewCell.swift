@@ -10,6 +10,8 @@ import UIKit
 
 class ProfileTableViewCell: UITableViewCell {
     
+    private let viewModel = ProfileViewModel()
+    
     var dynamicClosure: ((ProfileTableViewCell) -> Void)?
     var changePortraitClosure: ((ProfileTableViewCell) -> Void)?
     var settingClosure: ((ProfileTableViewCell) -> Void)?
@@ -107,6 +109,13 @@ class ProfileTableViewCell: UITableViewCell {
         
         self.dynamicClosure!(self)
         
+    }
+    
+    func configure(with: Users?, localImage: UIImage?) {
+        self.userNameLabel.text = viewModel.userData?.userName
+        self.murmurLabel.text = viewModel.userData?.murmur ?? "🖋️"
+        self.layoutView()
+        self.selectionStyle = .none
     }
     
     func layoutView() {

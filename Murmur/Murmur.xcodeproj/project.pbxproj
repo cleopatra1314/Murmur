@@ -21,6 +21,7 @@
 		C81F6D392AA39CB2002C21F5 /* PetStatusWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C81F6D252AA39CB1002C21F5 /* PetStatusWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */; };
 		C81F6D402AA39E4B002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */; };
+		C8207E852F56DCD9006D9014 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */; };
 		C8212C5C2A5DAFC1006D2073 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */; };
 		C8212C5E2A5DB394006D2073 /* LogoNameFlash.json in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */; };
 		C8212C602A5EBE6C006D2073 /* PostDetailsPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */; };
@@ -133,6 +134,7 @@
 		C81F6D322AA39CB2002C21F5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		C81F6D342AA39CB2002C21F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSwiftUI.swift; sourceTree = "<group>"; };
+		C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = LogoNameFlash.json; sourceTree = "<group>"; };
 		C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailsPopupView.swift; sourceTree = "<group>"; };
@@ -417,6 +419,7 @@
 				C8F041EB2A4B41180044BE9C /* PostsCollectionViewCell.swift */,
 				C8F041E92A4B3D6F0044BE9C /* FootPrintViewController.swift */,
 				C8B007552A49EBE000049FA0 /* SegmentButtonTableViewCell.swift */,
+				C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */,
 			);
 			path = "Profile Page";
 			sourceTree = "<group>";
@@ -537,9 +540,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Murmur/Pods-Murmur-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Murmur/Pods-Murmur-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
@@ -630,6 +637,7 @@
 				C8BA477F2A5DA7B3002D3ADC /* LaunchScreenViewController.swift in Sources */,
 				C8A6CBDB2A3D99B90089ED5C /* IdentifiablePlace.swift in Sources */,
 				C8C4DD532A3AE4020037B4F5 /* ProfileViewController.swift in Sources */,
+				C8207E852F56DCD9006D9014 /* ProfileViewModel.swift in Sources */,
 				C8CE20722A643A1D00448A99 /* TagCollectionViewFlowLayout.swift in Sources */,
 				C8499F432A4093B60019D83F /* DialogAnnotationView.swift in Sources */,
 				C8A0EF262A6391E400B79B16 /* PostTagCollectionReusableFooterView.swift in Sources */,
