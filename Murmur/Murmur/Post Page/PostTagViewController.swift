@@ -13,7 +13,7 @@ import SnapKit
 
 class PostTagViewController: UIViewController {
     
-    var MWtagArray = ["🥳 Happy", "😠 Angry", "😍 Luvluv", "🥲 Sad", "😖 Anxious", "🫠 Tired", "🤩 Excited", "🥱 Bored", "☹️ Annoyed", "😞 Depressed", "🌚 Night Mood", "🌝 Day Mood", "💗 Fall in Love", "🧬 Born", "🚦 Intersection", "🦞 Difference", "📟 Retro", "⑆ Object", "💬 Whisper", "✨ BlingBling", "🙅🏻‍♀️ MeToo", "🙅🏻 MeToo", "🕊️ Peace", "📢 Speak Loud", "⏱️ Late", "👩🏻‍💻 Coding", "🖕🏻 Life", "🍜 Food", "☕️ Coffee", "🎨 Art", "👾 Pet", "🧍🏻‍♀️ Her", "🧍🏻‍♂️ Him", "👩🏻‍🤝‍👨🏼 Friends", "❓ Mystery", "🦵🏻 Body", "🏳️‍🌈 LGBTQ", "🚶🏻‍♀️ Nomad", "🌲 Plant", "🧗 Climbing", "🥾 Hiking", "🛣️ Road-Trip", "🏍️ Motorcycle", "🦾 Cyborg", "🐬 VaporWave", "🛍️ Shopping", "🛟 Help", "🏎️ Race", "🫧 Fleeting", "😆 Entertainment", "🥨 Philosophy", "🧋 Drinks", "🍿 Movies", "🍰 Desserts", "🧳 Travel", "🏘️ City", "🏯 Temple", "🗣️ Politics", "💒 Religion", "🔴 Red", "🟠 Orange", "🔵 Blue", "🟡 Yellow", "🟢 Green", "🟣 Purple", "🟤 Brown", "⚪️ White", "⚫️ Black"] {
+    var MWtagArray = ["🥳 Happy", "😠 Angry", "😍 Luvluv", "🥲 Sad", "😖 Anxious", "🫠 Tired", "🤩 Excited", "🥱 Bored", "☹️ Annoyed", "😞 Depressed", "🌚 Night Mood", "🌝 Day Mood", "💗 Fall in Love", "🧬 Born", "🚦 Intersection", "🦞 Difference", "📟 Retro", "⑆ Object", "💬 Whisper", "✨ BlingBling", "🙅🏻‍♀️ MeToo", "🙅🏻 MeToo", "🕊️ Peace", "📢 Speak Loud", "⏱️ Late", "", "🖕🏻 Life", "🍜 Food", "☕️ Coffee", "🎨 Art", "👾 Pet", "🧍🏻‍♀️ Her", "🧍🏻‍♂️ Him", "👩🏻‍🤝‍👨🏼 Friends", "❓ Mystery", "🦵🏻 Body", "🏳️‍🌈 LGBTQ", "🚶🏻‍♀️ Nomad", "🌲 Plant", "🧗 Climbing", "🥾 Hiking", "🛣️ Road-Trip", "🏍️ Motorcycle", "🦾 Cyborg", "🐬 VaporWave", "🛍️ Shopping", "🛟 Help", "🏎️ Race", "🫧 Fleeting", "😆 Entertainment", "🥨 Philosophy", "🧋 Drinks", "🍿 Movies", "🍰 Desserts", "🧳 Travel", "🏘️ City", "🏯 Temple", "🗣️ Politics", "💒 Religion", "🔴 Red", "🟠 Orange", "🔵 Blue", "🟡 Yellow", "🟢 Green", "🟣 Purple", "🟤 Brown", "⚪️ White", "⚫️ Black"] {
         didSet {
             postTagCollectionView.reloadData()
         }
@@ -136,6 +136,23 @@ class PostTagViewController: UIViewController {
 //        self.navigationController?.pushViewController(<#T##viewController: UIViewController##UIViewController#>, animated: <#T##Bool#>)
 //        self.navigationController?.popToViewController((self.tabBarController?.viewControllers![0])!, animated: true)
 //        present((self.tabBarController?.viewControllers![0])!, animated: true)
+        
+        // 1. 檢查是否有照片，若無則跳出 Alert 並結束 function
+            guard let imageToUpload = uploadImage else {
+                let alert = UIAlertController(title: "提示", message: "尚未選擇照片，請先拍照或選取照片再發布。", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "確定", style: .default))
+                self.present(alert, animated: true)
+                return
+            }
+        
+        // 2. 檢查是否至少選了一個標籤 (符合你 Footer 的提示)
+            guard !selectedTagArray.isEmpty else {
+                let alert = UIAlertController(title: "提示", message: "請至少選擇一個標籤。", preferredStyle: .alert)
+                alert.addAction(UIAlertAction(title: "確定", style: .default))
+                self.present(alert, animated: true)
+                return
+            }
+        
         postButtonItem.isEnabled = false
         
         guard let postVC = self.navigationController?.viewControllers.first as? PostViewController else {
@@ -161,8 +178,8 @@ class PostTagViewController: UIViewController {
             location["longitude"] = currentCoordinate?.longitude
             murmurData["location"] = location
         }
-
-        uploadPhoto(image: uploadImage) { [self] result in
+        
+        FirebaseManager.shared.uploadImage(uploadImage!) { [self] result in
             switch result {
             case .success(let url):
                 
@@ -177,6 +194,22 @@ class PostTagViewController: UIViewController {
                 print(error)
             }
         }
+        
+//        uploadPhoto(image: uploadImage) { [self] result in
+//            switch result {
+//            case .success(let url):
+//                
+//                let selectedImageUrlString = url.absoluteString
+//                
+//                self.murmurData["murmurImage"] = selectedImageUrlString
+//                self.murmurData["selectedTags"] = selectedTagArray
+//                
+//                createMurmur()
+//                
+//            case .failure(let error):
+//                print(error)
+//            }
+//        }
 //        uploadImage = nil
 //        createMurmur()
     }

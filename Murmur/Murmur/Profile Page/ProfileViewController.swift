@@ -358,11 +358,7 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
 extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
-        // [String : Any]
-        
-        
-//        presentCancelAlert(message: "確定要更換頭貼嗎？", viewController: self)
-//        showAlert(title: "", message: "確定要更換頭貼嗎？", viewController: self)
+
         let imagePickConfirmAlertController = UIAlertController(title: "已選擇一張照片", message: "確定要更改頭貼嗎？", preferredStyle: .actionSheet)
         let confirmAction = UIAlertAction(title: "確定", style: .default) { (void) in
             var selectedImageFromPicker: UIImage?
@@ -371,46 +367,18 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
             let uniqueString = NSUUID().uuidString
 
             if let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
-    //            presentCancelAlert(message: "確定要更換頭貼嗎？", viewController: self)
                 
                 // 在此處理選取的照片
                 self.choosedPortraitFromAlbum = selectedImage
                 self.profileTableView.reloadData()
-                
-                // Upload to fireStorage
-                self.uploadPhoto(image: selectedImage) { result in
-                    switch result {
-                        
-                    case .success(let url):
-                        
-                        // url 轉 string
-                        let selectedImageUrlString = url.absoluteString
-                        
-                        // modify firebase data
-                        database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
-                            
-                            guard let documentSnapshot,
-                                  documentSnapshot.exists,
-                                  var user = try? documentSnapshot.data(as: Users.self)
-                            else {
-                                return
+                self.viewModel.updateAndSavePortrait(image: selectedImage) { result in
+                                switch result {
+                                case .success(let url):
+                                    print("🎉 頭貼更新成功！URL: \(url)")
+                                case .failure(let error):
+                                    print("❌ 更新失敗: \(error.localizedDescription)")
+                                }
                             }
-                            
-                            user.userPortrait = selectedImageUrlString
-                            
-                            // 修改 firebase 上大頭貼資料
-                            do {
-                                try database.collection("userTest").document(currentUserUID).setData(from: user)
-                            } catch {
-                                print(error)
-                            }
-                        }
-                        
-                    case .failure(let error):
-                        print(error)
-                        
-                    }
-                }
                 
             }
             

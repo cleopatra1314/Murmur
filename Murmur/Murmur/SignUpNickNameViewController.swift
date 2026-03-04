@@ -231,9 +231,14 @@ class SignUpNickNameViewController: UIViewController {
             return
         }
 
+        guard let imageToUpload = capturedPortraitImage else {
+            let alert = UIAlertController(title: "提示", message: "尚未選擇照片，請先拍照或選取照片再發布。", preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: "確定", style: .default))
+            self.present(alert, animated: true)
+            return
+        }
         
-        
-        uploadPhoto(image: capturedPortraitImage) { [self] result in
+        FirebaseManager.shared.uploadImage(capturedPortraitImage!) { [self] result in
             switch result {
                 
             case .success(let url):
@@ -268,10 +273,13 @@ class SignUpNickNameViewController: UIViewController {
             case .failure(let error):
                 print(error)
             }
+
         }
         
-        
-        
+//        uploadPhoto(image: capturedPortraitImage) {         }
+//        
+//        
+//        
     }
     
     // 新增使用者資料到 firebase

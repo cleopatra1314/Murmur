@@ -33,16 +33,65 @@ class ProfileViewModel {
         }
     }
     
-//    func updateProfileImage(_ image: UIImage) {
-//            uploadPhoto(image: image) { [weak self] result in
-//                if case .success(let url) = result {
-//                    self?.updateUserPortraitInFirestore(url: url.absoluteString)
+//    func updatePortrait(image: UIImage, completion: @escaping (Result<String, Error>) -> Void) {
+//        FirebaseManager.shared.uploadImage(image, path: "portraits/\(currentUserUID)") { result in
+//            switch result {
+//            case .success(let url):
+//                // 2. 更新 Firestore 裡的 userPortrait 欄位
+//                self.firebaseManager.updateUserPortrait(url: url) { error in
+//                    if let error = error {
+//                        completion(.failure(error))
+//                    } else {
+//                        completion(.success(url.absoluteString))
+//                    }
 //                }
+//            case .failure(let error):
+//                completion(.failure(error))
 //            }
 //        }
+//    }
+    
+
         
-        private func updateUserPortraitInFirestore(url: String) {
+    private func updateUserPortraitInFirestore(url: String, selectedImage: UIImage) {
             // 把原本那段 database.collection... 搬到這裡
+            
         }
+    
+    func updateAndSavePortrait(image: UIImage, completion: @escaping (Result<URL, Error>) -> Void) {
+        firebaseManager.uploadImage(image){ result in
+            switch result {
+            case .success(let url):
+                
+                // url 轉 string
+                let selectedImageUrlString = url.absoluteString
+                
+                // modify firebase data
+                database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
+                    
+                    guard let documentSnapshot,
+                          documentSnapshot.exists,
+                          var user = try? documentSnapshot.data(as: Users.self)
+                    else {
+                        return
+                    }
+                    
+                    user.userPortrait = selectedImageUrlString
+                    
+                    // 修改 firebase 上大頭貼資料
+                    do {
+                        try database.collection("userTest").document(currentUserUID).setData(from: user)
+                    } catch {
+                        print(error)
+                    }
+                }
+                
+            case .failure(let error):
+                print(error)
+                
+            }
+        }
+    }
+
     
 }

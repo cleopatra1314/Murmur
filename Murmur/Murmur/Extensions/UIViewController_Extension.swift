@@ -151,34 +151,7 @@ extension UIViewController {
 //        viewController.present(alertController, animated: true, completion: nil)
 //    }
     
-    // MARK: 上傳到 firestorage 並拿到 captured image URL
-    func uploadPhoto(image: UIImage?, completion: @escaping (Result<URL, Error>) -> Void) {
-        
-        var nilImage = image
-        if nilImage == nil {
-            nilImage = UIImage(named: "Placeholder.jpg")
-        }
-//            guard let nilImage else {
-//                print("No Image")
-//
-//                nilImage = UIImage(named: "Placeholder.jpg")
-//
-//            }
-            let fileReference = Storage.storage().reference().child(UUID().uuidString + ".jpg")
-        
-            if let data = nilImage!.jpegData(compressionQuality: 0.3) {
-                
-                fileReference.putData(data, metadata: nil) { result in
-                    switch result {
-                    case .success:
-                         fileReference.downloadURL(completion: completion)
-                    case .failure(let error):
-                        completion(.failure(error))
-                        return
-                    }
-                }
-            }
-    }
+    
     
     func reverseGeocodeLocation(latitude: Double, longitude: Double, completion: @escaping (String) -> Void) {
         let geoCoder = CLGeocoder()
