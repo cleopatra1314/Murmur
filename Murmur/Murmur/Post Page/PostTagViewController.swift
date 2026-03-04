@@ -132,10 +132,6 @@ class PostTagViewController: UIViewController {
     }
     
     @objc func postButtonItemTouchUpInside() {
-//        錯誤寫法
-//        self.navigationController?.pushViewController(<#T##viewController: UIViewController##UIViewController#>, animated: <#T##Bool#>)
-//        self.navigationController?.popToViewController((self.tabBarController?.viewControllers![0])!, animated: true)
-//        present((self.tabBarController?.viewControllers![0])!, animated: true)
         
         // 1. 檢查是否有照片，若無則跳出 Alert 並結束 function
             guard let imageToUpload = uploadImage else {
@@ -194,24 +190,7 @@ class PostTagViewController: UIViewController {
                 print(error)
             }
         }
-        
-//        uploadPhoto(image: uploadImage) { [self] result in
-//            switch result {
-//            case .success(let url):
-//                
-//                let selectedImageUrlString = url.absoluteString
-//                
-//                self.murmurData["murmurImage"] = selectedImageUrlString
-//                self.murmurData["selectedTags"] = selectedTagArray
-//                
-//                createMurmur()
-//                
-//            case .failure(let error):
-//                print(error)
-//            }
-//        }
-//        uploadImage = nil
-//        createMurmur()
+
     }
     
     func createMurmur() {

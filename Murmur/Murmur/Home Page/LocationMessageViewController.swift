@@ -222,7 +222,7 @@ extension LocationMessageViewController: MKMapViewDelegate, CLLocationManagerDel
         popupView.tagArray = murmur.selectedTags
 //        popupView.currentRowOfIndexpath = rowOfIndexPath
         
-        reverseGeocodeLocation(latitude: murmur.location["latitude"]!, longitude: murmur.location["longitude"]!) { address in
+        popupView.reverseGeocodeLocation(latitude: murmur.location["latitude"]!, longitude: murmur.location["longitude"]!) { address in
            
             self.popupView.postCreatedSiteLabel.text = address
             

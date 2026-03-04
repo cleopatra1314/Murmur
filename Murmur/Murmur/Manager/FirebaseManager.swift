@@ -62,16 +62,7 @@ class FirebaseManager {
                 completion(.failure(ImageUploadError.conversionFailed))
                 return
             }
-//        var nilImage = image
-//        if nilImage == nil {
-//            nilImage = UIImage(named: "Placeholder.jpg")
-//        }
-        //            guard let nilImage else {
-        //                print("No Image")
-        //
-        //                nilImage = UIImage(named: "Placeholder.jpg")
-        //
-        //            }
+
         let fileReference = Storage.storage().reference().child(UUID().uuidString + ".jpg")
             
             fileReference.putData(imageData, metadata: nil) { result in
@@ -83,11 +74,8 @@ class FirebaseManager {
                     return
                 }
             }
-        
     }
-    
 
-    
 }
 
 enum ImageUploadError: Error {

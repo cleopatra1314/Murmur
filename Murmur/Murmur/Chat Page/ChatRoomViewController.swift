@@ -92,7 +92,7 @@ class ChatRoomViewController: UIViewController {
         let customView = UIView()
 
         // 创建图像视图
-        let imageView = UIImageView(image: UIImage(named: "User1Portrait.png"))
+        let imageView = UIImageView(image: UIImage(named: "userProfilePlaceholder.png"))
         imageView.contentMode = .scaleAspectFit
         imageView.frame = CGRect(x: 0, y: 0, width: 30, height: 30) // 根据需要设置图像视图的尺寸
         imageView.contentMode = .scaleAspectFill

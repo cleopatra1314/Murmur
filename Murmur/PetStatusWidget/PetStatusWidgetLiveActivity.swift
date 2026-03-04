@@ -34,13 +34,13 @@ struct PetStatusWidgetLiveActivity: Widget {
                 // Expanded UI goes here.  Compose the expanded UI through
                 // various regions, like leading/trailing/center/bottom
                 DynamicIslandExpandedRegion(.leading) {
-                    Text("Leading")
+                    Text("👁️")
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text("Trailing")
+                    Text("👁️")
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text("Bottom")
+                    Text("🫦")
                     // more content
                 }
             } compactLeading: {
@@ -48,7 +48,7 @@ struct PetStatusWidgetLiveActivity: Widget {
             } compactTrailing: {
                 Text("T")
             } minimal: {
-                Text("Min")
+                Text("❤️")
             }
             .widgetURL(URL(string: "http://www.apple.com"))
             .keylineTint(Color.red)

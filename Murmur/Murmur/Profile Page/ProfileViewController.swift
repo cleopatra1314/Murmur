@@ -14,7 +14,7 @@ import SwiftUI
 
 class ProfileViewController: UIViewController {
     
-    private let viewModel = ProfileViewModel()
+    private let profileViewModel = ProfileViewModel()
     var choosedPortraitFromAlbum: UIImage?
     
     var scrollToFootPrintPage = false {
@@ -78,13 +78,13 @@ class ProfileViewController: UIViewController {
         setupBindings()
         
         // 3. 開始抓取資料
-        viewModel.loadData()
+        profileViewModel.loadData()
         
     }
     
     private func setupBindings() {
         // 當 ViewModel 抓到資料後，會執行這段代碼
-        viewModel.didUpdateUserData = { [weak self] user in
+        profileViewModel.didUpdateUserData = { [weak self] user in
             // 在這裡你已經拿到 user 物件了，用來單換頭貼照片？
             // 剩下的就是 reloadTableView
             self?.profileTableView.reloadData()
@@ -123,9 +123,6 @@ class ProfileViewController: UIViewController {
         profileTableView.dataSource = self
         profileTableView.delegate = self
         
-//        profileTableView.register(ProfileTableViewCell.self, forCellReuseIdentifier: "\(ProfileTableViewCell.self)")
-//        profileTableView.register(HeaderOfProfileTableViewCell.self, forHeaderFooterViewReuseIdentifier: "\(HeaderOfProfileTableViewCell.self)")
-        
         self.view.addSubview(profileTableView)
         
         profileTableView.snp.makeConstraints { make in
@@ -160,32 +157,15 @@ class ProfileViewController: UIViewController {
                     
                 }
             }
-            
-            
         }
-//        let imageFromCameraAction = UIAlertAction(title: "相機", style: .default) { (void) in
-//
-//            // 判斷是否可以從相機取得照片來源
-//            if UIImagePickerController.isSourceTypeAvailable(.camera) {
-//
-//                // 如果可以，指定 UIImagePickerController 的照片來源為 照片圖庫 (.camera)，並 present UIImagePickerController
-//                imagePickerController.sourceType = .camera
-//                self.present(imagePickerController, animated: true, completion: nil)
-//            }
-//        }
 
-        // 新增一個取消動作，讓使用者可以跳出 UIAlertController
         let cancelAction = UIAlertAction(title: "取消", style: .cancel) { (void) in
-
             imagePickerAlertController.dismiss(animated: true, completion: nil)
         }
 
-        // 將上面三個 UIAlertAction 動作加入 UIAlertController
         imagePickerAlertController.addAction(imageFromLibAction)
-//        imagePickerAlertController.addAction(imageFromCameraAction)
         imagePickerAlertController.addAction(cancelAction)
 
-        // 當使用者按下 uploadBtnAction 時會 present 剛剛建立好的三個 UIAlertAction 動作與
         present(imagePickerAlertController, animated: true, completion: nil)
         
     }
@@ -200,6 +180,15 @@ class ProfileViewController: UIViewController {
         }
         
         self.present(settingVC, animated: true)
+    }
+    
+    private func addDynamicIslandFeature(){
+        let sView = PetSwiftUI()
+        let hostingController = UIHostingController(rootView: sView)
+
+        self.addChild(hostingController)
+        self.view.addSubview(hostingController.view)
+        hostingController.didMove(toParent: self)
     }
     
 }
@@ -241,17 +230,14 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
             let cell = ProfileTableViewCell()
             cell.backgroundColor = .clear
             
-            
-            
-            let portrait = viewModel.userData?.userPortrait
+            let portrait = profileViewModel.userData?.userPortrait
             if portrait == nil || portrait == ""{
-                cell.profileImageView.image = UIImage(named: "User1Portrait.png")
+                cell.profileImageView.image = UIImage(named: "userProfilePlaceholder.png")
             } else {
                 cell.profileImageView.kf.setImage(with: URL(string: portrait!))
             }
             
-            cell.configure(with: viewModel.userData, localImage: choosedPortraitFromAlbum)
-            
+            cell.configure(with: profileViewModel.userData, localImage: choosedPortraitFromAlbum)
             
             cell.settingClosure = { [weak self] _ in
                 self?.presentSettingSheet()
@@ -267,19 +253,13 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
             
             // MARK: Dynamic Island feature
             cell.dynamicClosure = { _ in
-                let sView = PetSwiftUI()
-                let hostingController = UIHostingController(rootView: sView)
-
-                self.addChild(hostingController)
-                self.view.addSubview(hostingController.view)
-                hostingController.didMove(toParent: self)
+                self.addDynamicIslandFeature()
             }
             
             return cell
             
         } else if indexPath == IndexPath(row: 0, section: 1) {
             
-//            let cell = ScrollTableViewCell()
             guard let cell = tableView.dequeueReusableCell(withIdentifier: "\(ScrollTableViewCell.self)", for: indexPath) as? ScrollTableViewCell else { return UITableViewCell() }
             
             cell.layoutView(viewController: self)
@@ -291,16 +271,7 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
                     popupView.postImageView.kf.setImage(with: URL(string: data[rowOfIndexPath].murmurImage))
                 }
                 
-                popupView.postContentLabel.text = data[rowOfIndexPath].murmurMessage
-                //                popupView.tagArray.removeAll()
-                popupView.tagArray = data[rowOfIndexPath].selectedTags
-                popupView.currentRowOfIndexpath = rowOfIndexPath
-                
-                reverseGeocodeLocation(latitude: data[rowOfIndexPath].location["latitude"] ?? defaultCurrentCoordinate.latitude, longitude: data[rowOfIndexPath].location["longitude"] ?? defaultCurrentCoordinate.longitude) { address in
-                  
-                    self.popupView.postCreatedSiteLabel.text = address
-                    
-                }
+                popupView.configure(data: data, rowOfIndexPath: rowOfIndexPath)
                 
                 let timestamp: Timestamp = data[rowOfIndexPath].createTime // 從 Firestore 中取得的 Timestamp 值
                 let dateFormatter = DateFormatter()
@@ -371,7 +342,7 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
                 // 在此處理選取的照片
                 self.choosedPortraitFromAlbum = selectedImage
                 self.profileTableView.reloadData()
-                self.viewModel.updateAndSavePortrait(image: selectedImage) { result in
+                self.profileViewModel.updateAndSavePortrait(image: selectedImage) { result in
                                 switch result {
                                 case .success(let url):
                                     print("🎉 頭貼更新成功！URL: \(url)")

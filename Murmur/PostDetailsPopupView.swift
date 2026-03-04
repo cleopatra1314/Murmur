@@ -21,7 +21,7 @@ class PostDetailsPopupView: UIView {
     var currentRowOfIndexpath: Int?
     var closeClosure: ((UIView, Int) -> Void)?
     var showMenuClosure: ((UIView) -> Void)?
-    var tagArray: [String]! {
+    var tagArray: [String] = [] {
         didSet {
             tagCollectionView.reloadData()
         }
@@ -202,6 +202,27 @@ class PostDetailsPopupView: UIView {
         
     }
     
+    func configure(data: [Murmurs], rowOfIndexPath: Int) {
+//        guard rowOfIndexPath < viewModel.murmurData.count else {
+//            print("資料尚未載入完全")
+//            return
+//        }
+        
+        let currentMurmur = data[rowOfIndexPath]
+        
+        print("❌\(currentMurmur.murmurMessage)")
+        self.postContentLabel.text = currentMurmur.murmurMessage
+        //                popupView.tagArray.removeAll()
+        self.tagArray = currentMurmur.selectedTags
+        self.currentRowOfIndexpath = rowOfIndexPath
+        
+        reverseGeocodeLocation(latitude: currentMurmur.location["latitude"] ?? defaultCurrentCoordinate.latitude, longitude: currentMurmur.location["longitude"] ?? defaultCurrentCoordinate.longitude) { address in
+          
+            self.postCreatedSiteLabel.text = address
+            
+        }
+    }
+    
 }
 
 extension PostDetailsPopupView: UICollectionViewDelegate, UICollectionViewDataSource {
@@ -214,7 +235,6 @@ extension PostDetailsPopupView: UICollectionViewDelegate, UICollectionViewDataSo
         
         guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "\(TagCollectionViewCell.self)", for: indexPath) as? TagCollectionViewCell else { return TagCollectionViewCell()}
         cell.titleLabel.text = tagArray[indexPath.row]
-        
         
         return cell
     }
