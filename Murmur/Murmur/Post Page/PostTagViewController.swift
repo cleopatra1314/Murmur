@@ -18,6 +18,7 @@ class PostTagViewController: UIViewController {
             postTagCollectionView.reloadData()
         }
     }
+    let viewModel = HomeViewModel()
     var selectedTagArray = ["🚥 Street"] {
         didSet {
             postTagCollectionView.reloadData()
@@ -75,7 +76,7 @@ class PostTagViewController: UIViewController {
         return postTagCollectionView
     }()
     var murmurData: [String: Any] = [
-        "userUID": currentUserUID,
+        "userUID": FirebaseManager.currentUserUID,
 //        "location": ["latitude": nil, "longitude": nil],
         "location": [String: Double](),
         "murmurMessage": [String](),
@@ -93,6 +94,7 @@ class PostTagViewController: UIViewController {
         self.view.backgroundColor = .PrimaryLight
         setNav()
         layoutView()
+        setupBinding()
 
     }
     
@@ -184,7 +186,7 @@ class PostTagViewController: UIViewController {
                 self.murmurData["murmurImage"] = selectedImageUrlString
                 self.murmurData["selectedTags"] = selectedTagArray
                 
-                createMurmur()
+                viewModel.createMurmur()
                 
             case .failure(let error):
                 print(error)
@@ -193,25 +195,31 @@ class PostTagViewController: UIViewController {
 
     }
     
-    func createMurmur() {
-        
-        // 在總 murmurTest 新增資料
-        let documentReference = database.collection("murmurTest").document()
-        documentReference.setData(murmurData)
-        
-        // 在目前用戶的 postedMurmur 新增資料
-        database.collection("userTest").document(currentUserUID).collection("postedMurmurs").document(documentReference.documentID).setData(murmurData) { error in
-            
-            self.view.makeToast("Murmur Published", duration: 1, position: .center) { didTap in // "成功發布 Murmur"
+    func setupBinding() {
+        viewModel.didCreateMurmurPost = { [weak self] in
+                guard let self = self else { return }
                 
-                self.tabBarController?.selectedIndex = 0
-                self.navigationController?.popToRootViewController(animated: true)
-                
+                self.view.makeToast("Murmur Published", duration: 1.0, position: .center) { didTap in
+                    self.tabBarController?.selectedIndex = 0
+                    self.navigationController?.popToRootViewController(animated: true)
+                }
             }
-            
-        }
-        
     }
+    
+//    func createMurmur() {
+//        
+//        // 在總 murmurTest 新增資料
+//        let documentReference = database.collection("murmurTest").document()
+//        documentReference.setData(murmurData)
+//        
+//        // 在目前用戶的 postedMurmur 新增資料
+//        database.collection("userTest").document(currentUserUID).collection("postedMurmurs").document(documentReference.documentID).setData(murmurData) { error in
+//            
+//            
+//            
+//            
+//        }
+//    }
     
     
     

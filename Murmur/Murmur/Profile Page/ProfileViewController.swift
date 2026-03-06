@@ -62,7 +62,9 @@ class ProfileViewController: UIViewController {
         layoutTableView()
         layoutGradient()
         
-        popupView.closeClosure = { [self] view, rowOfindexPath in
+        popupView.closeClosure = { [weak self] in
+            guard let self = self else { return }
+            
             self.animateScaleOut(desiredView: self.popupView)
             self.animateScaleOut(desiredView: self.blurView)
         }
@@ -91,7 +93,6 @@ class ProfileViewController: UIViewController {
         }
     }
     
-    
     private func layoutGradient() {
         
         let gradientLayer = CAGradientLayer()
@@ -100,7 +101,6 @@ class ProfileViewController: UIViewController {
         backgroundView.layer.addSublayer(gradientLayer)
         
     }
-    
     
     private func layoutBackground() {
         [backgroundImageView, backgroundView].forEach { subview in
@@ -146,7 +146,7 @@ class ProfileViewController: UIViewController {
 
         // 建立三個 UIAlertAction 的實體
         // 新增 UIAlertAction 在 UIAlertController actionSheet 的 動作 (action) 與標題
-        let imageFromLibAction = UIAlertAction(title: "照片圖庫", style: .default) { (void) in
+        let imageFromLibAction = UIAlertAction(title: "照片圖庫", style: .default) { _ in
 
             // 判斷是否可以從照片圖庫取得照片來源
             if UIImagePickerController.isSourceTypeAvailable(.photoLibrary) {
@@ -159,7 +159,7 @@ class ProfileViewController: UIViewController {
             }
         }
 
-        let cancelAction = UIAlertAction(title: "取消", style: .cancel) { (void) in
+        let cancelAction = UIAlertAction(title: "取消", style: .cancel) { _ in
             imagePickerAlertController.dismiss(animated: true, completion: nil)
         }
 
@@ -182,13 +182,28 @@ class ProfileViewController: UIViewController {
         self.present(settingVC, animated: true)
     }
     
-    private func addDynamicIslandFeature(){
+    private func addDynamicIslandFeature() {
         let sView = PetSwiftUI()
         let hostingController = UIHostingController(rootView: sView)
 
         self.addChild(hostingController)
         self.view.addSubview(hostingController.view)
         hostingController.didMove(toParent: self)
+    }
+    
+    private func showPostDetail(data: [Murmurs], index: Int) {
+        let item = data[index]
+        
+        // 設定圖片
+        popupView.postImageView.kf.setImage(with: URL(string: item.murmurImage), placeholder: UIImage(named: "Placeholder.jpg"))
+        
+        // 設定基本資料與時間
+        popupView.configure(data: data, rowOfIndexPath: index)
+        popupView.postCreatedTimeLabel.text = item.formattedCreateTime
+        
+        // 動畫
+        animateScaleIn(desiredView: blurView)
+        animateScaleIn(desiredView: popupView)
     }
     
 }
@@ -264,24 +279,7 @@ extension ProfileViewController: UITableViewDelegate, UITableViewDataSource {
             
             cell.layoutView(viewController: self)
             cell.postsVC.showPostsDetailsPopupClosure = { [self] data, rowOfIndexPath in
-                
-                if data[rowOfIndexPath].murmurImage == "" {
-                    popupView.postImageView.image = UIImage(named: "Placeholder.jpg")
-                } else {
-                    popupView.postImageView.kf.setImage(with: URL(string: data[rowOfIndexPath].murmurImage))
-                }
-                
-                popupView.configure(data: data, rowOfIndexPath: rowOfIndexPath)
-                
-                let timestamp: Timestamp = data[rowOfIndexPath].createTime // 從 Firestore 中取得的 Timestamp 值
-                let dateFormatter = DateFormatter()
-                dateFormatter.dateFormat = "yyyy MM dd" // 例如："yyyy-MM-dd HH:mm" -> 2023-06-10 15:30
-                let date = timestamp.dateValue()
-                let formattedTime = dateFormatter.string(from: date)
-                popupView.postCreatedTimeLabel.text = formattedTime
-                
-                self.animateScaleIn(desiredView: self.blurView)
-                self.animateScaleIn(desiredView: self.popupView)
+                self.showPostDetail(data: data, index: rowOfIndexPath)
             }
             
             // 控制 scrollView 捲動到哪
@@ -331,8 +329,7 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
     func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
 
         let imagePickConfirmAlertController = UIAlertController(title: "已選擇一張照片", message: "確定要更改頭貼嗎？", preferredStyle: .actionSheet)
-        let confirmAction = UIAlertAction(title: "確定", style: .default) { (void) in
-            var selectedImageFromPicker: UIImage?
+        let confirmAction = UIAlertAction(title: "確定", style: .default) { _ in
               
             // 可以自動產生一組獨一無二的 ID 號碼，方便等一下上傳圖片的命名
             let uniqueString = NSUUID().uuidString
@@ -356,13 +353,12 @@ extension ProfileViewController: UIImagePickerControllerDelegate, UINavigationCo
         }
         self.dismiss(animated: true, completion: nil)
         
-        let cancelAction = UIAlertAction(title: "取消", style: .cancel) { (void) in
+        let cancelAction = UIAlertAction(title: "取消", style: .cancel) { _ in
             imagePickConfirmAlertController.dismiss(animated: true, completion: nil)
         }
         imagePickConfirmAlertController.addAction(confirmAction)
         imagePickConfirmAlertController.addAction(cancelAction)
         self.present(imagePickConfirmAlertController, animated: true, completion: nil)
-        
         
     }
 }

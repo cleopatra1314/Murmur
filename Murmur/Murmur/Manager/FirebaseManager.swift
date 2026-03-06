@@ -9,18 +9,148 @@ import Foundation
 import FirebaseCore
 import FirebaseStorage
 import FirebaseFirestore
+import FirebaseAuth
+import MapKit
 
 class FirebaseManager {
     
     static let shared = FirebaseManager() // 單例模式，全域共用
-    private let db = Firestore.firestore()
+    private let database = Firestore.firestore()
     private let storage = Storage.storage()
     
     private init() {} // 防止外部再次建立實體
     
-    // MARK: - User 相關
+    static var currentUserUID: String {
+        return Auth.auth().currentUser?.uid ?? "djDaiZAAUtYCPMDr0JdqTtihUN02"
+    }
+    
+    // 通用的更新資料方法
+    func updateUserData(uid: String, data: [String: Any], completion: @escaping (Error?) -> Void) {
+        database.collection("userTest").document(uid).setData(data, merge: true, completion: completion)
+    }
+}
+
+// MARK: - Map 相關
+extension FirebaseManager {
+    
+    // 更新線上狀態
+    func updateOnlineState(_ isOnline: Bool) {
+        database.collection("userTest").document(FirebaseManager.currentUserUID).setData([
+            "onlineState": isOnline
+        ], merge: true)
+    }
+    
+    // 獲取地圖留言 (LocationMessage 使用)
+        func fetchMurmurs(completion: @escaping (Result<[Murmurs], Error>) -> Void) {
+            database.collection("murmurTest").getDocuments { snapshot, error in
+                if let error = error {
+                    completion(.failure(error))
+                    return
+                }
+                let murmurs = snapshot?.documents.compactMap { try? $0.data(as: Murmurs.self) } ?? []
+                completion(.success(murmurs))
+            }
+        }
+        
+        // 獲取附近用戶 (NearbyUsers 使用)
+        func fetchNearbyUsers(completion: @escaping (Result<[Users], Error>) -> Void) {
+            database.collection("userTest").getDocuments { snapshot, error in
+                if let error = error {
+                    completion(.failure(error))
+                    return
+                }
+                let users = snapshot?.documents.compactMap { try? $0.data(as: Users.self) } ?? []
+                completion(.success(users))
+            }
+        }
+    }
+
+// MARK: - Murmur 相關
+extension FirebaseManager {
+    
+    func createMurmur(murmurData: [String: Any], completetion: @escaping () -> Void) {
+        
+        // 在總 murmurTest 新增資料
+        let documentReference = database.collection("murmurTest").document()
+        documentReference.setData(murmurData)
+        
+        // 在目前用戶的 postedMurmur 新增資料
+        database.collection("userTest").document(FirebaseManager.currentUserUID).collection("postedMurmurs").document(documentReference.documentID).setData(murmurData) { error in
+            completetion()
+            }
+    }
+//    func fetchMurmurData(userID: String, completion: @escaping (Result<[Murmurs], Error>) -> Void) {
+//        
+//        database.collection("userTest").document(userID).collection("postedMurmurs").order(by: "createTime", descending: true).addSnapshotListener { querySnapshot, error in
+//            
+//            guard let querySnapshot else {
+//                print("fetchMurmurData", error)
+//                return
+//            }
+//            
+//            let murmurs = querySnapshot.documents.compactMap { querySnapshot in
+//                do {
+//                    return try querySnapshot.data(as: Murmurs.self)
+//                    
+//                } catch {
+//                    print("fetchMurmurData", error)
+//                    return nil
+//                }
+//            }
+//            
+//        }
+//    }
+    
+    // 使用者發布過的貼文監聽器
+        func listenToPostedMurmurs(completion: @escaping (Result<[Murmurs], Error>) -> Void) -> ListenerRegistration? {
+            
+            // 返回這個 ListenerRegistration，以便 VC 在 deinit 時可以 remove 它（如果需要）
+            return database.collection("userTest")
+                .document(FirebaseManager.currentUserUID)
+                .collection("postedMurmurs")
+                .order(by: "createTime", descending: true)
+                .addSnapshotListener { querySnapshot, error in
+                    
+                    if let error = error {
+                        completion(.failure(error))
+                        return
+                    }
+                    
+                    guard let documents = querySnapshot?.documents else {
+                        completion(.success([]))
+                        return
+                    }
+                    
+                    let murmurs = documents.compactMap { snapshot in
+                        try? snapshot.data(as: Murmurs.self)
+                    }
+                    
+                    completion(.success(murmurs))
+                }
+        }
+        
+        // 刪除貼文的方法也一併搬過來，保持邏輯統一
+        func deleteMurmur(murmurId: String, completion: @escaping (Error?) -> Void) {
+            
+            let batch = database.batch()
+            let userMurmurRef = database.collection("userTest").document(FirebaseManager.currentUserUID).collection("postedMurmurs").document(murmurId)
+            let globalMurmurRef = database.collection("murmurTest").document(murmurId)
+            
+            batch.deleteDocument(userMurmurRef)
+            batch.deleteDocument(globalMurmurRef)
+            
+            batch.commit { error in
+                completion(error)
+            }
+        }
+    
+}
+
+// MARK: - Profile 相關
+extension FirebaseManager {
+    
     func fetchUserData(userID: String, completion: @escaping (Result<Users, Error>) -> Void) {
-        db.collection("userTest").document(userID).getDocument { documentSnapshot, error in
+        database.collection("userTest").document(userID).getDocument { documentSnapshot, error in
             if let error = error {
                 completion(.failure(error))
                 return
@@ -37,16 +167,26 @@ class FirebaseManager {
     }
     
     func updateUserPortrait(url: URL, completion: @escaping (Error?) -> Void) {
-        let urlString = url.absoluteString
+        let data = ["userPortrait": url.absoluteString]
         
-        Firestore.firestore().collection("userTest")
-            .document(currentUserUID)
-            .updateData(["userPortrait": urlString]) { error in
-                completion(error)
-            }
+        // 直接使用 merge，不需要先 getDocument
+        database.collection("userTest").document(FirebaseManager.currentUserUID).setData(data, merge: true) { error in
+            completion(error)
+        }
     }
     
-    
+    func updateLocation(coordinate: CLLocationCoordinate2D?) {
+        guard let lat = coordinate?.latitude, let lng = coordinate?.longitude else { return }
+        
+        let data: [String: Any] = [
+            "location": ["latitude": lat, "longitude": lng]
+        ]
+        
+        FirebaseManager.shared.database.collection("userTest").document(FirebaseManager.currentUserUID).setData(data, merge: true) { error in
+            if let error = error { print("❌ 更新位置失敗: \(error)") }
+            else { print("✅ 位置已更新: \(lat), \(lng)") }
+        }
+    }
     
     // MARK: - Post 相關 (範例)
     //        func fetchUserPosts(uid: String, completion: @escaping (Result<[Post], Error>) -> Void) {
@@ -75,7 +215,29 @@ class FirebaseManager {
                 }
             }
     }
-
+    
+    //MARK: Users 相關
+    func signUpUser(email: String, password: String, profile: Users, completion: @escaping (Result<String, Error>) -> Void) {
+        // 1. 先創建 Auth 帳號
+        Auth.auth().createUser(withEmail: email, password: password) { [weak self] result, error in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            
+            guard let uid = result?.user.uid else { return }
+            
+            // 2. 帳號創建成功後，直接將 profile 物件寫入 Firestore
+            do {
+                // 使用我們之前提到的 setData(from:) 自動對應模型
+                try self?.database.collection("userTest").document(uid).setData(from: profile)
+                completion(.success(uid))
+            } catch {
+                completion(.failure(error))
+            }
+        }
+    }
+    
 }
 
 enum ImageUploadError: Error {

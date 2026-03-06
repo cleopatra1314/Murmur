@@ -22,6 +22,9 @@
 		C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */; };
 		C81F6D402AA39E4B002C21F5 /* PetStatusWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C81F6D2D2AA39CB1002C21F5 /* PetStatusWidgetLiveActivity.swift */; };
 		C8207E852F56DCD9006D9014 /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */; };
+		C8207E892F58A23F006D9014 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E882F58A23F006D9014 /* HomeViewModel.swift */; };
+		C8207E8B2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E8A2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift */; };
+		C8207E902F5B0E88006D9014 /* SignUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */; };
 		C8212C5C2A5DAFC1006D2073 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */; };
 		C8212C5E2A5DB394006D2073 /* LogoNameFlash.json in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */; };
 		C8212C602A5EBE6C006D2073 /* PostDetailsPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */; };
@@ -135,6 +138,9 @@
 		C81F6D342AA39CB2002C21F5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		C81F6D3E2AA39D2A002C21F5 /* PetSwiftUI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PetSwiftUI.swift; sourceTree = "<group>"; };
 		C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
+		C8207E882F58A23F006D9014 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		C8207E8A2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostsOfMurmursViewModel.swift; sourceTree = "<group>"; };
+		C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewModel.swift; sourceTree = "<group>"; };
 		C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = LogoNameFlash.json; sourceTree = "<group>"; };
 		C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailsPopupView.swift; sourceTree = "<group>"; };
@@ -265,6 +271,14 @@
 			path = PetStatusWidget;
 			sourceTree = "<group>";
 		};
+		C8207E8E2F5B0E66006D9014 /* SignUp Page */ = {
+			isa = PBXGroup;
+			children = (
+				C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */,
+			);
+			path = "SignUp Page";
+			sourceTree = "<group>";
+		};
 		C83CFAE72A6E5A81000AC6DB /* Manager */ = {
 			isa = PBXGroup;
 			children = (
@@ -346,6 +360,7 @@
 				C8ADBC282A3C6A730085BAD3 /* LocationMessageViewController.swift */,
 				C8C72C272A39DA350025E693 /* HomePageViewController.swift */,
 				C8CC88C22A3D3FEE0090DD86 /* NearbyUsersViewController.swift */,
+				C8207E882F58A23F006D9014 /* HomeViewModel.swift */,
 			);
 			path = "Home Page";
 			sourceTree = "<group>";
@@ -369,6 +384,7 @@
 		C8C72C222A39DA350025E693 /* Murmur */ = {
 			isa = PBXGroup;
 			children = (
+				C8207E8E2F5B0E66006D9014 /* SignUp Page */,
 				C83CFAE72A6E5A81000AC6DB /* Manager */,
 				C8120E542A6CCB640060D883 /* HighlightButton.swift */,
 				C8B1EBBA2A61B91B00E1A5A7 /* MurmurDebug.entitlements */,
@@ -420,6 +436,7 @@
 				C8F041E92A4B3D6F0044BE9C /* FootPrintViewController.swift */,
 				C8B007552A49EBE000049FA0 /* SegmentButtonTableViewCell.swift */,
 				C8207E842F56DCD9006D9014 /* ProfileViewModel.swift */,
+				C8207E8A2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift */,
 			);
 			path = "Profile Page";
 			sourceTree = "<group>";
@@ -677,10 +694,12 @@
 				C8AF2DB72A414EB900B703E8 /* MeAnnotationView.swift in Sources */,
 				C8AF2DBB2A415BBF00B703E8 /* OtherUsersAnnotationView.swift in Sources */,
 				C8A0EF242A633A4300B79B16 /* PostTagCollectionReusableHeaderView.swift in Sources */,
+				C8207E8B2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift in Sources */,
 				C8B0075A2A4AC52500049FA0 /* ProfileTableViewCell.swift in Sources */,
 				C8C4DD4F2A3AE3C90037B4F5 /* ChatRoomViewController.swift in Sources */,
 				C8ADBC292A3C6A730085BAD3 /* LocationMessageViewController.swift in Sources */,
 				C8212C622A5EC4FC006D2073 /* TagCollectionViewCell.swift in Sources */,
+				C8207E892F58A23F006D9014 /* HomeViewModel.swift in Sources */,
 				C8CEADD32A4F2772006163EB /* CustomTabBarController.swift in Sources */,
 				C8ADDECB2A4D7A3E00C9069D /* UIColor_Extension.swift in Sources */,
 				C81F6D362AA39CB2002C21F5 /* PetStatusWidget.intentdefinition in Sources */,
@@ -690,6 +709,7 @@
 				C82687442A4EC0F500237D68 /* SettingViewController.swift in Sources */,
 				C8C55F9C2A48A9CA00FAE03E /* ChatRoomBaseViewController.swift in Sources */,
 				C8AC51262A53C97100EA58B9 /* SignUpNickNameViewController.swift in Sources */,
+				C8207E902F5B0E88006D9014 /* SignUpViewModel.swift in Sources */,
 				C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */,
 				C8120E552A6CCB640060D883 /* HighlightButton.swift in Sources */,
 				C8F5B3152A41B6E200478D2E /* MeAnnotation.swift in Sources */,

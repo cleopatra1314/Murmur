@@ -19,8 +19,7 @@ var currentCoordinate: CLLocationCoordinate2D? {
 //        print("變動！目前位置", currentCoordinate)
     }
 }
-var currentUserUID = "djDaiZAAUtYCPMDr0JdqTtihUN02" // 可以用 Auth.auth().currentUser?.uid 取代
-let database = Firestore.firestore()
+
 let fullScreenSize = UIScreen.main.bounds
 
 
@@ -52,6 +51,7 @@ let fullScreenSize = UIScreen.main.bounds
 
 class HomePageViewController: UIViewController {
     
+    let viewModel = HomeViewModel()
     var databaseRef: DatabaseReference!
     
     var timer = Timer()
@@ -168,7 +168,7 @@ class HomePageViewController: UIViewController {
             self.stopTimer()
             
             // Modify user onlineState
-            self.updateOnlineState(false)
+            self.viewModel.updateOnlineStatus(false)
             
             print("app did enter background")
             
@@ -180,7 +180,7 @@ class HomePageViewController: UIViewController {
             self.startTimer()
             
             // Modify user onlineState
-            self.updateOnlineState(true)
+            self.viewModel.updateOnlineStatus(true)
             
             print("app back to foreground")
             
@@ -189,7 +189,7 @@ class HomePageViewController: UIViewController {
         NotificationCenter.default.addObserver(forName: UIApplication.willTerminateNotification, object: nil, queue: nil) { (notification) in
             
             // Modify user onlineState
-            self.updateOnlineState(false)
+            self.viewModel.updateOnlineStatus(false)
             
             print("app terminate")
             
@@ -236,57 +236,27 @@ class HomePageViewController: UIViewController {
     // 設定每 120 秒 update 一次（自己） currentLocation
     @objc func modifyCurrentLocation() {
 
-        let documentReference = database.collection("userTest").document(currentUserUID)
         
-        documentReference.getDocument { document, error in
-            guard let document,
-                  document.exists,
-                  var user = try? document.data(as: Users.self)
-            else {
-                return
-            }
-
-            user.location = ["latitude": Double(currentCoordinate?.latitude ?? defaultCurrentCoordinate.latitude), "longitude": Double(currentCoordinate?.longitude ?? defaultCurrentCoordinate.longitude)]
-
-            do {
-                try documentReference.setData(from: user)
-                print("更新目前位置為：", user.location)
-            } catch {
-                print(error)
-            }
-            
-        }
-    }
-    
-    func updateOnlineState(_ state: Bool) {
-        
-        database.collection("userTest").document(currentUserUID).setData([
-            "onlineState": state
-        ], merge: true)
-        
-    }
-    
-    func updateOnlineState1(_ state: Bool) {
-        
-        // Modify user onlineState
-        database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
-            
-            guard let documentSnapshot,
-                  documentSnapshot.exists,
-                  var user = try? documentSnapshot.data(as: Users.self)
-            else {
-                return
-            }
-            
-            user.onlineState = state
-            
-            do {
-                try database.collection("userTest").document(currentUserUID).setData(from: user)
-            } catch {
-                print(error)
-            }
-            
-        }
+//        let documentReference = database.collection("userTest").document(currentUserUID)
+//        
+//        documentReference.getDocument { document, error in
+//            guard let document,
+//                  document.exists,
+//                  var user = try? document.data(as: Users.self)
+//            else {
+//                return
+//            }
+//
+//            user.location = ["latitude": Double(currentCoordinate?.latitude ?? defaultCurrentCoordinate.latitude), "longitude": Double(currentCoordinate?.longitude ?? defaultCurrentCoordinate.longitude)]
+//
+//            do {
+//                try documentReference.setData(from: user)
+//                print("更新目前位置為：", user.location)
+//            } catch {
+//                print(error)
+//            }
+//            
+//        }
     }
     
     // 切換模式

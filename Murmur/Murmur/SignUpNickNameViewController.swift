@@ -255,8 +255,6 @@ class SignUpNickNameViewController: UIViewController {
                         print("註冊失敗", error?.localizedDescription ?? "no error?.localizedDescription")
                         return
                     }
-                    
-                    currentUserUID = user.uid
 
                     let userProfile = Users(onlineState: true, userName: nickName, userPortrait: selectedImageUrlString, location: ["latitude": 0.0, "longitude": 0.0])
 

@@ -67,7 +67,8 @@ class LocationMessageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        popupView.closeClosure = { [self] view, rowOfindexPath in
+        popupView.closeClosure = { [weak self] in
+            guard let self = self else { return }
             self.animateScaleOut(desiredView: self.popupView)
             self.animateScaleOut(desiredView: self.blurView)
         }

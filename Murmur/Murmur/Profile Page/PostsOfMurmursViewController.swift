@@ -12,6 +12,7 @@ import Toast_Swift
 
 class PostsOfMurmursViewController: UIViewController {
     
+    let viewModel = PostsOfMurmursViewModel()
     var showPostsDetailsPopupClosure: (([Murmurs], Int) -> Void)?
     
     var murmurData: [Murmurs]? {
@@ -30,32 +31,32 @@ class PostsOfMurmursViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        fetchMurmurData()
         layoutCollectionView()
+        bindViewModel()
         
     }
     
     func fetchMurmurData() {
-        
-        database.collection("userTest").document(currentUserUID).collection("postedMurmurs").order(by: "createTime", descending: true).addSnapshotListener { querySnapshot, error in
-            
-            guard let querySnapshot else {
-                print("fetchMurmurData", error)
-                return
-            }
-            
-            let murmurs = querySnapshot.documents.compactMap { querySnapshot in
-                do {
-                    return try querySnapshot.data(as: Murmurs.self)
-                    
-                } catch {
-                    print("fetchMurmurData", error)
-                    return nil
-                }
-            }
-            self.murmurData = murmurs
-            
-        }
+        viewModel.startListening()
+//        database.collection("userTest").document(currentUserUID).collection("postedMurmurs").order(by: "createTime", descending: true).addSnapshotListener { querySnapshot, error in
+//            
+//            guard let querySnapshot else {
+//                print("fetchMurmurData", error)
+//                return
+//            }
+//            
+//            let murmurs = querySnapshot.documents.compactMap { querySnapshot in
+//                do {
+//                    return try querySnapshot.data(as: Murmurs.self)
+//                    
+//                } catch {
+//                    print("fetchMurmurData", error)
+//                    return nil
+//                }
+//            }
+//            self.murmurData = murmurs
+//            
+//        }
     }
     
     func layoutCollectionView() {
@@ -89,6 +90,25 @@ class PostsOfMurmursViewController: UIViewController {
        
         }
         
+    }
+    
+    private func bindViewModel() {
+        // 資料更新的綁定
+        viewModel.onDataUpdated = { [weak self] in
+//            self?.postsCollectionView.reloadData() 改成以下？
+            self!.layoutCollectionView()
+        }
+        
+        // ✅ 刪除成功的綁定：在這裡彈出 Toast
+        viewModel.onDeleteSuccess = { [weak self] in
+            DispatchQueue.main.async {
+                self?.view.makeToast("Murmur deleted", duration: 2.5, position: .top)
+            }
+        }
+
+        viewModel.onError = { [weak self] message in
+            self?.view.makeToast(message)
+        }
     }
     
 }
@@ -162,18 +182,20 @@ extension PostsOfMurmursViewController: UICollectionViewDelegate {
             let shareAction = UIAction(title: "Delete", image: UIImage(systemName: "trash"), state: .off) { action in
                 self.showCustomAlert(title: "Confirm Deletion", message: "Are you sure you want to delete the post? This action cannot be undone.", viewController: self, okMessage: "Delete", closeMessage: "Cancel") { [self] in
                     
-                    let idOfMurmurToBeDeleted = murmurData![indexPath.row].id!
+                    viewModel.deletePost(at: indexPath.row)
                     
-                    // userTest -> postedMurmurs
-                    database.collection("userTest").document(currentUserUID).collection("postedMurmurs").document(idOfMurmurToBeDeleted).delete(completion: { error in
-                        
-                        // 刪除 murmurTest
-                        // userTest -> postedMurmurs 刪完後 murmurData![indexPath.row].id! 指到的不會是原本想刪的那個，所以用 idOfMurmurToBeDeleted 先將它存起來
-                        database.collection("murmurTest").document(idOfMurmurToBeDeleted).delete(completion: { error in
-                            self.view.makeToast("Murmur deleted ", duration: 2.5, position: .top, style: ToastStyle())
-                        })
-                        
-                    })
+//                    let idOfMurmurToBeDeleted = murmurData![indexPath.row].id!
+//                    
+//                    // userTest -> postedMurmurs
+//                    database.collection("userTest").document(currentUserUID).collection("postedMurmurs").document(idOfMurmurToBeDeleted).delete(completion: { error in
+//                        
+//                        // 刪除 murmurTest
+//                        // userTest -> postedMurmurs 刪完後 murmurData![indexPath.row].id! 指到的不會是原本想刪的那個，所以用 idOfMurmurToBeDeleted 先將它存起來
+//                        database.collection("murmurTest").document(idOfMurmurToBeDeleted).delete(completion: { error in
+//                            self.view.makeToast("Murmur deleted ", duration: 2.5, position: .top, style: ToastStyle())
+//                        })
+//                        
+//                    })
                     
                 }
             }

@@ -8,7 +8,6 @@
 import Foundation
 import UIKit
 
-
 // MVVM 流程：ViewController ➔ ViewModel ➔ FirebaseManager ➔ Firebase雲端
 class ProfileViewModel {
     
@@ -20,7 +19,7 @@ class ProfileViewModel {
      var didUpdateUserData: ((Users) -> Void)?
     
     func loadData() {
-        let uid = currentUserUID // 建議從 AuthManager 取得
+        let uid = FirebaseManager.currentUserUID // 建議從 AuthManager 取得
         
         firebaseManager.fetchUserData(userID: uid) { [weak self] result in
             switch result {
@@ -51,47 +50,29 @@ class ProfileViewModel {
 //        }
 //    }
     
-
-        
-    private func updateUserPortraitInFirestore(url: String, selectedImage: UIImage) {
-            // 把原本那段 database.collection... 搬到這裡
-            
-        }
-    
     func updateAndSavePortrait(image: UIImage, completion: @escaping (Result<URL, Error>) -> Void) {
-        firebaseManager.uploadImage(image){ result in
+        // 1. 上傳圖片到 Storage
+        firebaseManager.uploadImage(image) { [weak self] result in
             switch result {
             case .success(let url):
-                
-                // url 轉 string
-                let selectedImageUrlString = url.absoluteString
-                
-                // modify firebase data
-                database.collection("userTest").document(currentUserUID).getDocument { documentSnapshot, error in
-                    
-                    guard let documentSnapshot,
-                          documentSnapshot.exists,
-                          var user = try? documentSnapshot.data(as: Users.self)
-                    else {
-                        return
-                    }
-                    
-                    user.userPortrait = selectedImageUrlString
-                    
-                    // 修改 firebase 上大頭貼資料
-                    do {
-                        try database.collection("userTest").document(currentUserUID).setData(from: user)
-                    } catch {
-                        print(error)
-                    }
-                }
+                // 2. 圖片上傳成功後，更新 Firestore 的連結
+                self?.updateFirestorePortrait(url: url, completion: completion)
                 
             case .failure(let error):
-                print(error)
-                
+                completion(.failure(error))
             }
         }
     }
 
+    private func updateFirestorePortrait(url: URL, completion: @escaping (Result<URL, Error>) -> Void) {
+        FirebaseManager.shared.updateUserPortrait(url: url) { error in
+            if let error = error {
+                completion(.failure(error))
+            } else {
+                // ✅ 全部成功，回傳 URL 給 VC 做 Kingfisher 顯示或其他用途
+                completion(.success(url))
+            }
+        }
+    }
     
 }

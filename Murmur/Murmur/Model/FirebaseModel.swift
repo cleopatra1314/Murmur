@@ -83,9 +83,11 @@ struct CodableCoordinate: Codable {
     }
 }
 
-// Date Formatter
-//let dateFormatter: DateFormatter = {
-//    let formatter = DateFormatter()
-//    formatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
-//    return formatter
-//}()
+extension Murmurs {
+    var formattedCreateTime: String {
+        let date = createTime.dateValue()
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "yyyy MM dd"
+        return dateFormatter.string(from: date)
+    }
+}

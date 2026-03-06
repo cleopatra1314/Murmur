@@ -19,7 +19,7 @@ class PostDetailsPopupView: UIView {
     
     let fullsize = UIScreen.main.bounds
     var currentRowOfIndexpath: Int?
-    var closeClosure: ((UIView, Int) -> Void)?
+    var closeClosure: (() -> Void)?
     var showMenuClosure: ((UIView) -> Void)?
     var tagArray: [String] = [] {
         didSet {
@@ -118,12 +118,11 @@ class PostDetailsPopupView: UIView {
     
     @objc func closeButtonTouchUpInside() {
         
-        self.closeClosure!(self, currentRowOfIndexpath ?? 0)
+        self.closeClosure?()
         if let closure = self.showMenuClosure {
             closure(self)
         }
-//        animateScaleOut(desiredView: popupView)
-//        animateScaleOut(desiredView: blurView)
+
     }
     
     @objc func setButtonTouchUpInside() {
@@ -203,10 +202,6 @@ class PostDetailsPopupView: UIView {
     }
     
     func configure(data: [Murmurs], rowOfIndexPath: Int) {
-//        guard rowOfIndexPath < viewModel.murmurData.count else {
-//            print("資料尚未載入完全")
-//            return
-//        }
         
         let currentMurmur = data[rowOfIndexPath]
         
