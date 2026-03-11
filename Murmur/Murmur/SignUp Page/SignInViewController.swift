@@ -12,7 +12,9 @@ import Lottie
 import SnapKit
 
 class SignInViewController: UIViewController {
-    
+
+    weak var coordinator: RegistrationCoordinator?
+    var viewModel: SignUpViewModel?
     let logoMessageTypingAnimationView = LottieAnimationView(name: "LogoMessageTyping")
     
 //    private let logoMessageTypingAnimationView: UIImageView = {
@@ -100,6 +102,25 @@ class SignInViewController: UIViewController {
         self.navigationController?.navigationBar.isHidden = false
     }
     
+    func setupBinding() {
+        // 綁定錯誤訊息顯示
+        viewModel?.onLoginError = { [weak self] message in
+            self?.errorLabel.text = message
+        }
+        
+        // 綁定登入成功跳轉
+        viewModel?.onLoginSuccess = { [weak self] in
+            self?.createTabBarController()
+            // 交給導遊帶路去主畫面
+//            self?.coordinator?.finishFlow()
+        }
+        
+        // 綁定 Loading 狀態 (如果有 UIActivityIndicator)
+        viewModel?.onLoadingStatusChanged = { [weak self] isLoading in
+            // self?.loadingIndicator.isHidden = !isLoading
+        }
+    }
+    
     func lottieLogoMessageTyping() {
         logoMessageTypingAnimationView.play()
         logoMessageTypingAnimationView.loopMode = .loop
@@ -120,39 +141,45 @@ class SignInViewController: UIViewController {
     
     // MARK: Sign in，登入後使用者將維持登入狀態，就算我們重新啟動 App ，使用者還是能保持登入
     @objc func signInWithEmailButtonTouchUpInside() {
-        
-        let userEmail = self.emailTextField.text
-        let userPassward = self.passwordTextField.text
-        
-        guard userEmail != "" else {
-            self.errorLabel.text = "Ooops! Make sure you have filled up both account and password"
-            return
-        }
-        guard userPassward != "" else {
-            self.errorLabel.text = "Ooops! Make sure you have filled up both account and password"
-            return
-        }
-        
-        Auth.auth().signIn(withEmail: userEmail!, password: userPassward!) { result, error in
-            // ??
-            guard error == nil else {
-                print("登入失敗", error?.localizedDescription ?? "no error?.localizedDescription")
-                self.errorLabel.text = "Ohh, you type wrong account or password, give you one more chance"
-                // "打錯帳號密碼齁，再給你一次機會"
-                return
-                
-            }
-            guard let userID = result?.user.uid else {
-                return
-            }
-            currentUserUID = userID
-            database.collection("userTest").document(currentUserUID).setData([
-                "onlineState": true
-            ], merge: true)
-            print("\(result?.user.uid ?? "") 登入成功")
-            self.createTabBarController()
+        // 1. 收集 UI 資料
+            viewModel?.userEmail = emailTextField.text ?? ""
+            viewModel?.userPassword = passwordTextField.text ?? ""
             
-        }
+            // 2. 執行登入
+            viewModel?.signIn()
+        
+//        let userEmail = self.emailTextField.text
+//        let userPassward = self.passwordTextField.text
+//        
+//        guard userEmail != "" else {
+//            self.errorLabel.text = "Ooops! Make sure you have filled up both account and password"
+//            return
+//        }
+//        guard userPassward != "" else {
+//            self.errorLabel.text = "Ooops! Make sure you have filled up both account and password"
+//            return
+//        }
+//        
+//        Auth.auth().signIn(withEmail: userEmail!, password: userPassward!) { result, error in
+//            // ??
+//            guard error == nil else {
+//                print("登入失敗", error?.localizedDescription ?? "no error?.localizedDescription")
+//                self.errorLabel.text = "Ohh, you type wrong account or password, give you one more chance"
+//                // "打錯帳號密碼齁，再給你一次機會"
+//                return
+//                
+//            }
+//            guard let userID = result?.user.uid else {
+//                return
+//            }
+//            currentUserUID = userID
+//            database.collection("userTest").document(currentUserUID).setData([
+//                "onlineState": true
+//            ], merge: true)
+//            print("\(result?.user.uid ?? "") 登入成功")
+//            self.createTabBarController()
+//            
+//        }
         
     }
     

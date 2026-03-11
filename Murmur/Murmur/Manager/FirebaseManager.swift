@@ -15,7 +15,7 @@ import MapKit
 class FirebaseManager {
     
     static let shared = FirebaseManager() // 單例模式，全域共用
-    private let database = Firestore.firestore()
+    let database = Firestore.firestore()
     private let storage = Storage.storage()
     
     private init() {} // 防止外部再次建立實體
@@ -217,6 +217,29 @@ extension FirebaseManager {
     }
     
     //MARK: Users 相關
+    func login(email: String, password: String, completion: @escaping (Result<String, Error>) -> Void) {
+        Auth.auth().signIn(withEmail: email, password: password) { [weak self] result, error in
+            if let error = error {
+                completion(.failure(error))
+                return
+            }
+            
+            guard let uid = result?.user.uid else { return }
+            
+            // 登入成功後，順便更新 Firestore 的 onlineState
+            self?.database.collection("userTest").document(uid).setData([
+                "onlineState": true
+            ], merge: true) { error in
+                if let error = error {
+                    completion(.failure(error))
+                } else {
+                    print("\(result?.user.uid ?? "") 登入成功")
+                    completion(.success(uid))
+                }
+            }
+        }
+    }
+    
     func signUpUser(email: String, password: String, profile: Users, completion: @escaping (Result<String, Error>) -> Void) {
         // 1. 先創建 Auth 帳號
         Auth.auth().createUser(withEmail: email, password: password) { [weak self] result, error in
@@ -237,6 +260,33 @@ extension FirebaseManager {
             }
         }
     }
+    
+    /// 將使用者資訊寫入 Firestore
+        /// - Parameters:
+        ///   - uid: 從 Auth 拿到的唯一識別碼 (Document ID)
+        ///   - profile: 封裝好的 Users 模型 (包含暱稱、照片 URL 等)
+        ///   - completion: 非同步回報結果
+        func createUser(uid: String, from profile: Users, completion: @escaping (Result<String, Error>) -> Void) {
+            
+            do {
+                // 🚀 使用 Codable 寫入：這會自動將 profile 轉換為 Firestore 欄位
+                // 指定 collection 為 "userTest"，並以 uid 作為文件名稱
+                try database.collection("userTest").document(uid).setData(from: profile) { error in
+                    
+                    if let error = error {
+                        // 網路錯誤或權限問題
+                        completion(.failure(error))
+                    } else {
+                        // 成功寫入，將 uid 傳回給 ViewModel 慶祝
+                        completion(.success(uid))
+                    }
+                }
+            } catch let error {
+                // 這是處理 Users 模型轉碼成 Firestore 格式失敗時的錯誤
+                print("Encoding Error: \(error)")
+                completion(.failure(error))
+            }
+        }
     
 }
 

@@ -25,6 +25,10 @@
 		C8207E892F58A23F006D9014 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E882F58A23F006D9014 /* HomeViewModel.swift */; };
 		C8207E8B2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E8A2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift */; };
 		C8207E902F5B0E88006D9014 /* SignUpViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */; };
+		C8207E922F5D6D78006D9014 /* RegistrationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E912F5D6D78006D9014 /* RegistrationCoordinator.swift */; };
+		C8207E942F5D7B2A006D9014 /* BaseAuthViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E932F5D7B2A006D9014 /* BaseAuthViewController.swift */; };
+		C8207E962F5F1BB1006D9014 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E952F5F1BB1006D9014 /* Constants.swift */; };
+		C8207E982F616607006D9014 /* MessageTypeTextField+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8207E972F616607006D9014 /* MessageTypeTextField+Ext.swift */; };
 		C8212C5C2A5DAFC1006D2073 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */; };
 		C8212C5E2A5DB394006D2073 /* LogoNameFlash.json in Resources */ = {isa = PBXBuildFile; fileRef = C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */; };
 		C8212C602A5EBE6C006D2073 /* PostDetailsPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */; };
@@ -141,6 +145,10 @@
 		C8207E882F58A23F006D9014 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 		C8207E8A2F5A8E10006D9014 /* PostsOfMurmursViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostsOfMurmursViewModel.swift; sourceTree = "<group>"; };
 		C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpViewModel.swift; sourceTree = "<group>"; };
+		C8207E912F5D6D78006D9014 /* RegistrationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationCoordinator.swift; sourceTree = "<group>"; };
+		C8207E932F5D7B2A006D9014 /* BaseAuthViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseAuthViewController.swift; sourceTree = "<group>"; };
+		C8207E952F5F1BB1006D9014 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		C8207E972F616607006D9014 /* MessageTypeTextField+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MessageTypeTextField+Ext.swift"; sourceTree = "<group>"; };
 		C8212C5B2A5DAFC1006D2073 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		C8212C5D2A5DB394006D2073 /* LogoNameFlash.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = LogoNameFlash.json; sourceTree = "<group>"; };
 		C8212C5F2A5EBE6C006D2073 /* PostDetailsPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PostDetailsPopupView.swift; sourceTree = "<group>"; };
@@ -274,7 +282,12 @@
 		C8207E8E2F5B0E66006D9014 /* SignUp Page */ = {
 			isa = PBXGroup;
 			children = (
+				C8AC51232A53C95100EA58B9 /* SignUpEmailViewController.swift */,
+				C8AC51252A53C97100EA58B9 /* SignUpNickNameViewController.swift */,
+				C8AC51272A53C9A700EA58B9 /* SignInViewController.swift */,
 				C8207E8F2F5B0E88006D9014 /* SignUpViewModel.swift */,
+				C8207E912F5D6D78006D9014 /* RegistrationCoordinator.swift */,
+				C8207E932F5D7B2A006D9014 /* BaseAuthViewController.swift */,
 			);
 			path = "SignUp Page";
 			sourceTree = "<group>";
@@ -313,6 +326,7 @@
 				C8B007572A4AB37800049FA0 /* UILabel_Extension.swift */,
 				C8F041F02A4B72E20044BE9C /* CALayer_Extension.swift */,
 				C8ADDECA2A4D7A3E00C9069D /* UIColor_Extension.swift */,
+				C8207E972F616607006D9014 /* MessageTypeTextField+Ext.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -384,6 +398,7 @@
 		C8C72C222A39DA350025E693 /* Murmur */ = {
 			isa = PBXGroup;
 			children = (
+				C8207E952F5F1BB1006D9014 /* Constants.swift */,
 				C8207E8E2F5B0E66006D9014 /* SignUp Page */,
 				C83CFAE72A6E5A81000AC6DB /* Manager */,
 				C8120E542A6CCB640060D883 /* HighlightButton.swift */,
@@ -396,9 +411,6 @@
 				C8ADDEC92A4D7A0B00C9069D /* Extensions */,
 				C8F041EF2A4B5EAE0044BE9C /* Profile Page */,
 				C8BAE6E12A464BE600ED6941 /* InitialViewController.swift */,
-				C8AC51232A53C95100EA58B9 /* SignUpEmailViewController.swift */,
-				C8AC51252A53C97100EA58B9 /* SignUpNickNameViewController.swift */,
-				C8AC51272A53C9A700EA58B9 /* SignInViewController.swift */,
 				C8BAE6E02A46463400ED6941 /* Home Page */,
 				C8ABD83F2A43E9C900B76ADC /* Chat Page */,
 				C8AF2DB92A4155AB00B703E8 /* Model */,
@@ -653,15 +665,18 @@
 				C8859D922A59464B00C5B62A /* ProgressCircleView.swift in Sources */,
 				C8BA477F2A5DA7B3002D3ADC /* LaunchScreenViewController.swift in Sources */,
 				C8A6CBDB2A3D99B90089ED5C /* IdentifiablePlace.swift in Sources */,
+				C8207E962F5F1BB1006D9014 /* Constants.swift in Sources */,
 				C8C4DD532A3AE4020037B4F5 /* ProfileViewController.swift in Sources */,
 				C8207E852F56DCD9006D9014 /* ProfileViewModel.swift in Sources */,
 				C8CE20722A643A1D00448A99 /* TagCollectionViewFlowLayout.swift in Sources */,
 				C8499F432A4093B60019D83F /* DialogAnnotationView.swift in Sources */,
 				C8A0EF262A6391E400B79B16 /* PostTagCollectionReusableFooterView.swift in Sources */,
+				C8207E942F5D7B2A006D9014 /* BaseAuthViewController.swift in Sources */,
 				C813439A2A47E5D700F685F8 /* UIViewController_Extension.swift in Sources */,
 				C8CE20702A640FDE00448A99 /* TagCollecionCell1.swift in Sources */,
 				C83CFAE62A6E5A78000AC6DB /* FirebaseManager.swift in Sources */,
 				C8A9FD092A4FDEAD00FF6966 /* CustomNavigationController.swift in Sources */,
+				C8207E922F5D6D78006D9014 /* RegistrationCoordinator.swift in Sources */,
 				C8C72C282A39DA350025E693 /* HomePageViewController.swift in Sources */,
 				C8C3A0952A48342A000E967D /* UIView_Extension.swift in Sources */,
 				C8BAE6DF2A45D57300ED6941 /* SearchBarTableHeaderView.swift in Sources */,
@@ -709,6 +724,7 @@
 				C82687442A4EC0F500237D68 /* SettingViewController.swift in Sources */,
 				C8C55F9C2A48A9CA00FAE03E /* ChatRoomBaseViewController.swift in Sources */,
 				C8AC51262A53C97100EA58B9 /* SignUpNickNameViewController.swift in Sources */,
+				C8207E982F616607006D9014 /* MessageTypeTextField+Ext.swift in Sources */,
 				C8207E902F5B0E88006D9014 /* SignUpViewModel.swift in Sources */,
 				C81F6D3F2AA39D2A002C21F5 /* PetSwiftUI.swift in Sources */,
 				C8120E552A6CCB640060D883 /* HighlightButton.swift in Sources */,

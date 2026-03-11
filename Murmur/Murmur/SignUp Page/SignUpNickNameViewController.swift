@@ -10,14 +10,16 @@ import UIKit
 import FirebaseAuth
 import Lottie
 
-class SignUpNickNameViewController: UIViewController {
+class SignUpNickNameViewController: BaseAuthViewController {
     
+    weak var coordinator: RegistrationCoordinator?
+    var viewModel: SignUpViewModel?
     let logoMessageTypingAnimationView = LottieAnimationView(name: "LogoMessageTyping")
     
-    var userEmail: String?
-    var userPassword: String?
-    var userProfileData: Users?
-    var capturedPortraitImage: UIImage?
+//    var userEmail: String?
+//    var userPassword: String?
+//    var userProfileData: Users?
+//    var capturedPortraitImage: UIImage?
     
 //    private let logoMessageTypingAnimationView: UIImageView = {
 //        let logoMessageTypingAnimationView = UIImageView()
@@ -25,35 +27,35 @@ class SignUpNickNameViewController: UIViewController {
 //        logoMessageTypingAnimationView.contentMode = .scaleAspectFit
 //        return logoMessageTypingAnimationView
 //    }()
-    private let titleLabel: UILabel = {
-        let titleLabel = UILabel()
-        titleLabel.text = "Create a Murmur Wall Account"
-        titleLabel.font = UIFont(name: "PingFangTC-Medium", size: 20)
-        titleLabel.numberOfLines = 0
-        titleLabel.textAlignment = .center
-        titleLabel.textColor = .PrimaryMidDarkContrast
-        return titleLabel
-    }()
-    private let stack: UIStackView = {
-        let stack = UIStackView()
-        stack.axis = .horizontal
-        stack.spacing = 18
-        return stack
-    }()
-    private let ball1: UIView = {
-        let ball1 = UIView()
-//        ball1.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
-        ball1.layer.cornerRadius = 4
-        ball1.backgroundColor = .PrimaryMiddle
-        return ball1
-    }()
-    private let ball2: UIView = {
-        let ball2 = UIView()
-//        ball2.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
-        ball2.layer.cornerRadius = 4
-        ball2.backgroundColor = .PrimaryMiddle
-        return ball2
-    }()
+//    private let titleLabel: UILabel = {
+//        let titleLabel = UILabel()
+//        titleLabel.text = "Create a Murmur Wall Account"
+//        titleLabel.font = UIFont(name: "PingFangTC-Medium", size: 20)
+//        titleLabel.numberOfLines = 0
+//        titleLabel.textAlignment = .center
+//        titleLabel.textColor = .PrimaryMidDarkContrast
+//        return titleLabel
+//    }()
+//    private let stack: UIStackView = {
+//        let stack = UIStackView()
+//        stack.axis = .horizontal
+//        stack.spacing = 18
+//        return stack
+//    }()
+//    private let ball1: UIView = {
+//        let ball1 = UIView()
+////        ball1.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
+//        ball1.layer.cornerRadius = 4
+//        ball1.backgroundColor = .PrimaryMiddle
+//        return ball1
+//    }()
+//    private let ball2: UIView = {
+//        let ball2 = UIView()
+////        ball2.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
+//        ball2.layer.cornerRadius = 4
+//        ball2.backgroundColor = .PrimaryMiddle
+//        return ball2
+//    }()
     private let nickNameLabel: UILabel = {
         let nickNameLabel = UILabel()
         nickNameLabel.text = "Nickname"
@@ -125,7 +127,7 @@ class SignUpNickNameViewController: UIViewController {
         
         layoutView()
         lottieLogoMessageTyping()
-        
+        setupBinding()
         trashButton.isHidden = true
         
     }
@@ -155,6 +157,7 @@ class SignUpNickNameViewController: UIViewController {
     
     @objc func signUpWithEmailButtonTouchDown() {// 点击改变背景色
         signUpWithEmailButton.backgroundColor = UIColor.SecondarySaturate
+        viewModel?.performSignUp()
     }
     
     @objc func captureButtonTouchUpInside() {
@@ -217,124 +220,106 @@ class SignUpNickNameViewController: UIViewController {
     
     // MARK: Sign up，建立帳號成功後使用者將是已登入狀態，下次重新啟動 App 也會是已登入狀態
     @objc func signUpWithEmailButtonTouchUpInside() {
-        guard let userEmail else {
-            
-            print("userEmail is nil.")
-            return
-        }
-        guard let userPassword else {
-            print("userPassword is nil.")
-            return
-        }
+//        guard let userEmail else {
+//            
+//            print("userEmail is nil.")
+//            return
+//        }
+//        guard let userPassword else {
+//            print("userPassword is nil.")
+//            return
+//        }
         guard let nickName = nickNameTextField.text else {
             print("nickName is nil.")
             return
         }
 
-        guard let imageToUpload = capturedPortraitImage else {
+        guard let imageToUpload = profilePicImageView.image else {
             let alert = UIAlertController(title: "提示", message: "尚未選擇照片，請先拍照或選取照片再發布。", preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: "確定", style: .default))
             self.present(alert, animated: true)
             return
         }
         
-        FirebaseManager.shared.uploadImage(capturedPortraitImage!) { [self] result in
-            switch result {
-                
-            case .success(let url):
-                
-                // url 轉 string
-                let selectedImageUrlString = url.absoluteString
-                
-                self.userProfileData?.userPortrait = selectedImageUrlString
-                
-                // 創建 auth 會員
-                Auth.auth().createUser(withEmail: userEmail, password: userPassword) { [self] result, error in
-                    guard let user = result?.user,
-                          error == nil else {
-                        print("註冊失敗", error?.localizedDescription ?? "no error?.localizedDescription")
-                        return
-                    }
-
-                    let userProfile = Users(onlineState: true, userName: nickName, userPortrait: selectedImageUrlString, location: ["latitude": 0.0, "longitude": 0.0])
-
-                    self.userProfileData = userProfile
-                    self.createUsers(userUID: user.uid)
-                    
-                    // TODO: ??
-                    DispatchQueue.main.async {
-                        self.createTabBarController()
-                    }
-                    
-                }
-                
-            case .failure(let error):
-                print(error)
-            }
-
-        }
+        // 2. 將資料存入 ViewModel (這時 ViewModel 裡已經有上一頁傳來的 email/password 了)
+        viewModel?.userNickName = nickName
+        viewModel?.profileImage = imageToUpload
         
-//        uploadPhoto(image: capturedPortraitImage) {         }
-//        
-//        
-//        
+        // 3. 呼叫 ViewModel 執行註冊「三部曲」
+        viewModel?.performSignUp()
     }
     
     // 新增使用者資料到 firebase
-    private func createUsers(userUID: String) {
-        guard let userProfileData else {
-            print("userProfileData is nil.")
-            return
+//    private func createUsers(userUID: String) {
+//        guard let userProfileData else {
+//            print("userProfileData is nil.")
+//            return
+//        }
+//        
+//        // setData 會更新指定 documentID 的那個 document 的資料，如果沒有那個 collection 或 document id，則會新增
+//        database.collection("userTest").document(userUID).setData([
+//
+//            "onlineState": userProfileData.onlineState,
+//            "userName": userProfileData.userName,
+//            "userPortrait": userProfileData.userPortrait,
+//            "location": ["latitude": userProfileData.location["latitude"], "longitude": userProfileData.location["longitude"]]
+//
+//        ])
+//        
+//    }
+    
+    private func setupBinding() {
+        viewModel?.onSuccess = { [weak self] in
+            self?.coordinator?.finishFlow()
         }
-        
-        // setData 會更新指定 documentID 的那個 document 的資料，如果沒有那個 collection 或 document id，則會新增
-        database.collection("userTest").document(userUID).setData([
-
-            "onlineState": userProfileData.onlineState,
-            "userName": userProfileData.userName,
-            "userPortrait": userProfileData.userPortrait,
-            "location": ["latitude": userProfileData.location["latitude"], "longitude": userProfileData.location["longitude"]]
-
-        ])
-        
+        viewModel?.onError = { [weak self] msg in
+            self?.view.makeToast(msg)
+        }
+    }
+    
+    private func updateBallProgress() {
+        ball1.backgroundColor = .PrimaryMiddle
+        ball2.backgroundColor = .PrimaryMiddle // 第二步球變色
+//        actionButton.setTitle("Sign Up", for: .normal)
+//        actionButton.addTarget(self, action: #selector(signUpTapped), for: .touchUpInside)
     }
     
     func layoutView() {
         
         self.view.backgroundColor = .PrimaryLighter
         
-        [logoMessageTypingAnimationView, titleLabel, stack, nickNameLabel, nickNameTextField, profilePicLabel, profilePicView, profilePicImageView, captureButton, trashButton, signUpWithEmailButton].forEach { subview in
-            self.view.addSubview(subview)
-        }
-        
-        [ball1, ball2].forEach { subview in
-            stack.addArrangedSubview(subview)
-        }
-        
-        ball1.snp.makeConstraints { make in
-            make.height.width.equalTo(8)
-        }
-        
-        ball2.snp.makeConstraints { make in
-            make.height.width.equalTo(8)
-        }
-        
-        logoMessageTypingAnimationView.snp.makeConstraints { make in
-            make.top.equalTo(self.view.safeAreaLayoutGuide).offset(22)
-            make.height.width.equalTo(34)
-            make.centerX.equalTo(self.view)
-        }
-        
-        titleLabel.snp.makeConstraints { make in
-            make.top.equalTo(logoMessageTypingAnimationView.snp.bottom).offset(4)
-            make.leading.greaterThanOrEqualTo(self.view).offset(60)
-            make.trailing.lessThanOrEqualTo(self.view).offset(-60)
-            make.centerX.equalTo(self.view)
-        }
-        stack.snp.makeConstraints { make in
-            make.top.equalTo(titleLabel.snp.bottom).offset(10)
-            make.centerX.equalTo(self.view)
-        }
+        //        [logoMessageTypingAnimationView, titleLabel, stack, nickNameLabel, nickNameTextField, profilePicLabel, profilePicView, profilePicImageView, captureButton, trashButton, signUpWithEmailButton].forEach { subview in
+        //            self.view.addSubview(subview)
+        //        }
+        //
+        //        [ball1, ball2].forEach { subview in
+        //            stack.addArrangedSubview(subview)
+        //        }
+        //
+        //        ball1.snp.makeConstraints { make in
+        //            make.height.width.equalTo(8)
+        //        }
+        //
+        //        ball2.snp.makeConstraints { make in
+        //            make.height.width.equalTo(8)
+        //        }
+        //
+        //        logoMessageTypingAnimationView.snp.makeConstraints { make in
+        //            make.top.equalTo(self.view.safeAreaLayoutGuide).offset(22)
+        //            make.height.width.equalTo(34)
+        //            make.centerX.equalTo(self.view)
+        //        }
+        //
+        //        titleLabel.snp.makeConstraints { make in
+        //            make.top.equalTo(logoMessageTypingAnimationView.snp.bottom).offset(4)
+        //            make.leading.greaterThanOrEqualTo(self.view).offset(60)
+        //            make.trailing.lessThanOrEqualTo(self.view).offset(-60)
+        //            make.centerX.equalTo(self.view)
+//        }
+//        stack.snp.makeConstraints { make in
+//            make.top.equalTo(titleLabel.snp.bottom).offset(10)
+//            make.centerX.equalTo(self.view)
+//        }
         
         nickNameLabel.snp.makeConstraints { make in
             make.bottom.equalTo(nickNameTextField.snp.top).offset(-5)
@@ -405,7 +390,7 @@ extension SignUpNickNameViewController: UIImagePickerControllerDelegate, UINavig
         if let selectedImage = info[UIImagePickerController.InfoKey.originalImage] as? UIImage {
             // 在此處理選取的照片
             profilePicImageView.image = selectedImage
-            self.capturedPortraitImage = selectedImage
+            viewModel?.profileImage = selectedImage
             
             profilePicImageView.isHidden = false
             profilePicView.isHidden = true
