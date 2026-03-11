@@ -21,7 +21,8 @@ class FirebaseManager {
     private init() {} // 防止外部再次建立實體
     
     static var currentUserUID: String {
-        return Auth.auth().currentUser?.uid ?? "djDaiZAAUtYCPMDr0JdqTtihUN02"
+        return Auth.auth().currentUser?.uid ?? "5r0AIpP3xyVI2ddnQg0DkFnMfOn2"
+        // 原本使用的預設uid"djDaiZAAUtYCPMDr0JdqTtihUN02"，但不知道是誰的
     }
     
     // 通用的更新資料方法
@@ -231,6 +232,9 @@ extension FirebaseManager {
                 "onlineState": true
             ], merge: true) { error in
                 if let error = error {
+                    print("登入失敗", error.localizedDescription ?? "no error?.localizedDescription")
+                    //                self.errorLabel.text = "Ohh, you type wrong account or password, give you one more chance"
+                    //                // "打錯帳號密碼齁，再給你一次機會"
                     completion(.failure(error))
                 } else {
                     print("\(result?.user.uid ?? "") 登入成功")

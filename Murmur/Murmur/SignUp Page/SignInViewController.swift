@@ -95,7 +95,7 @@ class SignInViewController: UIViewController {
         
         layoutView()
         lottieLogoMessageTyping()
-        
+        setupBinding()
     }
     
     override func viewWillAppear(_ animated: Bool) {

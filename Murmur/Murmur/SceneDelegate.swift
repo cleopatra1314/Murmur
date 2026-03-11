@@ -66,7 +66,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             let initialNavigationController = CustomNavigationController(rootViewController: initialVC)
             
             // 4.3 秒後進到起始頁面
-            DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 4.3) { [self] in
+            DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 1) { [self] in
                 self.window?.rootViewController = initialNavigationController
             }
             

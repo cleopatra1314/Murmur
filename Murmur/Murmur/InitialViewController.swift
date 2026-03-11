@@ -17,6 +17,8 @@ import Toast_Swift
 
 class InitialViewController: UIViewController {
     
+    var coordinator: RegistrationCoordinator?
+    
     var fullname = String()
     
     // MARK: - Sign in with Apple 登入
@@ -155,6 +157,7 @@ class InitialViewController: UIViewController {
         
         authorizationAppleIDButton.isHidden = true
              
+        setUpCoordinator()
         layoutBackground()
         layoutView()
         configureAppleSignInButton()
@@ -166,6 +169,13 @@ class InitialViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         self.navigationController?.navigationBar.isHidden = true
+    }
+    
+    private func setUpCoordinator() {
+        guard let nav = self.navigationController else {
+            return
+        }
+        self.coordinator = RegistrationCoordinator(navigationController: nav)
     }
     
     func setSignUpWithAppleButton() {
@@ -259,8 +269,7 @@ class InitialViewController: UIViewController {
     
     @objc func signInButtonTouchUpInside() {
         
-        let signInVC = SignInViewController()
-        self.navigationController?.pushViewController(signInVC, animated: true)
+        coordinator?.showSignIn()
         
     }
     

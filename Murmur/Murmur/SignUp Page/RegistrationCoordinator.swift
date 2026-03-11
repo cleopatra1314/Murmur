@@ -25,6 +25,7 @@ class RegistrationCoordinator {
         let vc = SignInViewController()
         vc.coordinator = self
         vc.viewModel = self.viewModel
+        
         navigationController.viewControllers = [vc]
     }
     
