@@ -86,8 +86,13 @@ class SignUpViewModel {
 //    }
     // SignUpViewModel.swift
     func performSignUp() {
+        
+        guard !userEmail.isEmpty, !userPassword.isEmpty else {
+            onError?("請先設定信箱及密碼哦")
+            return
+        }
         guard let image = profileImage, !userNickName.isEmpty else {
-            onError?("缺了大頭照或暱稱")
+            onError?("還缺了大頭照或暱稱誒")
             return
         }
 
@@ -161,42 +166,6 @@ class SignUpViewModel {
             }
         }
     }
-//    func performSignUp(nickName: String, image: UIImage) {
-//        
-//        
-//        guard let email = userEmail, let password = userPassword else { return }
-//        
-//        onLoadingStatusChanged?(true)
-//        
-//        // 1. 上傳圖片
-//        FirebaseManager.shared.uploadImage(image) { [weak self] result in
-//            switch result {
-//            case .success(let url):
-//                // 2. 準備 User 模型
-//                let newProfile = Users(
-//                    onlineState: true,
-//                    userName: nickName,
-//                    userPortrait: url.absoluteString,
-//                    location: ["latitude": 0.0, "longitude": 0.0]
-//                )
-//                
-//                // 3. 呼叫我們剛剛寫在 Manager 的方法
-//                FirebaseManager.shared.signUpUser(email: email, password: password, profile: newProfile) { result in
-//                    self?.onLoadingStatusChanged?(false)
-//                    switch result {
-//                    case .success(let uid):
-//                        self?.onSuccess?()
-//                    case .failure(let error):
-//                        self?.onError?(error.localizedDescription)
-//                    }
-//                }
-//                
-//            case .failure(let error):
-//                self?.onLoadingStatusChanged?(false)
-//                self?.onError?(error.localizedDescription)
-//            }
-//        }
-//    }
     
     func performSignIn(email: String?, password: String?) {
             // 1. 驗證輸入內容

@@ -15,68 +15,24 @@ class SignUpNickNameViewController: BaseAuthViewController {
     weak var coordinator: RegistrationCoordinator?
     var viewModel: SignUpViewModel?
     let logoMessageTypingAnimationView = LottieAnimationView(name: "LogoMessageTyping")
-    
-//    var userEmail: String?
-//    var userPassword: String?
-//    var userProfileData: Users?
-//    var capturedPortraitImage: UIImage?
-    
-//    private let logoMessageTypingAnimationView: UIImageView = {
-//        let logoMessageTypingAnimationView = UIImageView()
-//        logoMessageTypingAnimationView.image = UIImage(named: "BlueParrot.png")
-//        logoMessageTypingAnimationView.contentMode = .scaleAspectFit
-//        return logoMessageTypingAnimationView
-//    }()
-//    private let titleLabel: UILabel = {
-//        let titleLabel = UILabel()
-//        titleLabel.text = "Create a Murmur Wall Account"
-//        titleLabel.font = UIFont(name: "PingFangTC-Medium", size: 20)
-//        titleLabel.numberOfLines = 0
-//        titleLabel.textAlignment = .center
-//        titleLabel.textColor = .PrimaryMidDarkContrast
-//        return titleLabel
-//    }()
-//    private let stack: UIStackView = {
-//        let stack = UIStackView()
-//        stack.axis = .horizontal
-//        stack.spacing = 18
-//        return stack
-//    }()
-//    private let ball1: UIView = {
-//        let ball1 = UIView()
-////        ball1.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
-//        ball1.layer.cornerRadius = 4
-//        ball1.backgroundColor = .PrimaryMiddle
-//        return ball1
-//    }()
-//    private let ball2: UIView = {
-//        let ball2 = UIView()
-////        ball2.frame = CGRect(x: 0, y: 0, width: 8, height: 8)
-//        ball2.layer.cornerRadius = 4
-//        ball2.backgroundColor = .PrimaryMiddle
-//        return ball2
-//    }()
+
     private let nickNameLabel: UILabel = {
         let nickNameLabel = UILabel()
         nickNameLabel.text = "Nickname"
         nickNameLabel.textColor = .SecondarySaturate
         return nickNameLabel
     }()
-    private let nickNameTextField: MessageTypeTextField = {
-        let nickNameTextField = MessageTypeTextField()
-        nickNameTextField.frame = CGRect(x: 0, y: 0, width: 200, height: 40)
-        nickNameTextField.textColor = .SecondaryDark
-        nickNameTextField.placeholder = "Get a lovely name"
-//        emailTextField.attributedPlaceholder = NSAttributedString(string: "請輸入 email", attributes: [
-//            NSAttributedString.Key.font: UIFont(name: "Helvetica-Bold", size: 18.0),
-//            NSAttributedString.Key.kern: 1.5,
-////            NSAttributedString.Key.foregroundColor: UIColor.green
-//        ])
-        nickNameTextField.layer.cornerRadius = 12
-        nickNameTextField.backgroundColor = .GrayScale20?.withAlphaComponent(0.9)
-        nickNameTextField.layer.addShineShadow()
-        return nickNameTextField
-    }()
+    private let nickNameTextField = MessageTypeTextField.authStyle(placeholder: "Get a lovely name")
+//    private let nickNameTextField: MessageTypeTextField = {
+//        let nickNameTextField = MessageTypeTextField()
+//        nickNameTextField.frame = CGRect(x: 0, y: 0, width: 200, height: 40)
+//        nickNameTextField.textColor = .SecondaryDark
+//        nickNameTextField.placeholder = "Get a lovely name"
+//        nickNameTextField.layer.cornerRadius = 12
+//        nickNameTextField.backgroundColor = .GrayScale20?.withAlphaComponent(0.9)
+//        nickNameTextField.layer.addShineShadow()
+//        return nickNameTextField
+//    }()
     private let profilePicLabel: UILabel = {
         let profilePicLabel = UILabel()
         profilePicLabel.text = "Profile photo"
@@ -90,6 +46,14 @@ class SignUpNickNameViewController: BaseAuthViewController {
         captureButton.addTarget(self, action: #selector(captureButtonTouchUpInside), for: .touchUpInside)
         return captureButton
     }()
+    private let captureLabel: UILabel = {
+        let label = UILabel()
+        label.text = "Tap the middle anchor point to set the photo~"
+        label.textColor = UIColor.PrimaryMidDarkContrast
+        label.numberOfLines = 0
+        label.textAlignment = .center
+        return label
+    }()
     let profilePicView: UIView = {
         let profilePicView = UIView()
         profilePicView.backgroundColor = .PrimaryDefault?.withAlphaComponent(1)
@@ -98,7 +62,7 @@ class SignUpNickNameViewController: BaseAuthViewController {
     }()
     lazy var profilePicImageView: UIImageView = {
         let profilePicImageView = UIImageView()
-//        profilePicImageView.image = UIImage(named: "User2Portrait.png")
+        profilePicImageView.image = UIImage(named: "userProfilePlaceholder.png")
         profilePicImageView.contentMode = .scaleAspectFill
         profilePicImageView.clipsToBounds = true
         return profilePicImageView
@@ -110,23 +74,13 @@ class SignUpNickNameViewController: BaseAuthViewController {
         trashButton.tintColor = .ErrorMidDark
         return trashButton
     }()
-    private lazy var signUpWithEmailButton: UIButton = {
-        let signUpWithEmailButton = UIButton()
-        signUpWithEmailButton.setTitle("Sign Up", for: .normal)
-        signUpWithEmailButton.setTitleColor(.GrayScale20, for: .normal)
-        signUpWithEmailButton.titleLabel?.font = UIFont(name: "PingFangTC-Medium", size: 16)
-        signUpWithEmailButton.backgroundColor = .SecondaryMiddle
-        signUpWithEmailButton.layer.cornerRadius = 12
-        signUpWithEmailButton.addTarget(self, action: #selector(signUpWithEmailButtonTouchUpInside), for: .touchUpInside)
-        signUpWithEmailButton.addTarget(self, action: #selector(signUpWithEmailButtonTouchDown), for: .touchDown)
-        return signUpWithEmailButton
-    }()
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         
         layoutView()
         lottieLogoMessageTyping()
+        setUpActionButton()
         setupBinding()
         trashButton.isHidden = true
         
@@ -134,30 +88,36 @@ class SignUpNickNameViewController: BaseAuthViewController {
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
         self.navigationController?.navigationBar.isHidden = false
-        
     }
     
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
         
-        profilePicImageView.layer.cornerRadius = profilePicImageView.frame.width / 2
+        // 在這裡設定圓角，因為此時 frame 已經根據 SnapKit 計算完成了
+        let imageViewRadius = profilePicImageView.frame.width / 2
+        profilePicImageView.layer.cornerRadius = imageViewRadius
         profilePicImageView.layer.borderColor = UIColor.lightGray.cgColor
         profilePicImageView.layer.borderWidth = 3
-        profilePicView.layer.cornerRadius = profilePicView.frame.width / 2
+        
+        let viewRadius = profilePicView.frame.width / 2
+        profilePicView.layer.cornerRadius = viewRadius
         profilePicView.layer.borderColor = UIColor.GrayScale60?.cgColor
         profilePicView.layer.borderWidth = 3
+    }
+ 
+    private func setUpActionButton() {
+        actionButton.setTitle("Sign Up", for: .normal)
+        actionButton.setTitleColor(.GrayScale20, for: .normal)
+        actionButton.titleLabel?.font = UIFont(name: "PingFangTC-Medium", size: 16)
+        actionButton.backgroundColor = .SecondaryMiddle
+        actionButton.layer.cornerRadius = 12
+        actionButton.addTarget(self, action: #selector(signUpWithNickNameButtonTouchUpInside), for: .touchUpInside)
     }
     
     func lottieLogoMessageTyping() {
         logoMessageTypingAnimationView.play()
         logoMessageTypingAnimationView.loopMode = .loop
-    }
-    
-    @objc func signUpWithEmailButtonTouchDown() {// 点击改变背景色
-        signUpWithEmailButton.backgroundColor = UIColor.SecondarySaturate
-        viewModel?.performSignUp()
     }
     
     @objc func captureButtonTouchUpInside() {
@@ -219,7 +179,8 @@ class SignUpNickNameViewController: BaseAuthViewController {
     }
     
     // MARK: Sign up，建立帳號成功後使用者將是已登入狀態，下次重新啟動 App 也會是已登入狀態
-    @objc func signUpWithEmailButtonTouchUpInside() {
+    @objc func signUpWithNickNameButtonTouchUpInside() {
+        actionButton.backgroundColor = UIColor.SecondarySaturate
 //        guard let userEmail else {
 //            
 //            print("userEmail is nil.")
@@ -229,45 +190,36 @@ class SignUpNickNameViewController: BaseAuthViewController {
 //            print("userPassword is nil.")
 //            return
 //        }
-        guard let nickName = nickNameTextField.text else {
-            print("nickName is nil.")
-            return
-        }
-
-        guard let imageToUpload = profilePicImageView.image else {
-            let alert = UIAlertController(title: "提示", message: "尚未選擇照片，請先拍照或選取照片再發布。", preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "確定", style: .default))
-            self.present(alert, animated: true)
-            return
-        }
+//        guard let email = viewModel?.userEmail else {
+//            print("Email has not been set.")
+//            return
+//        }
+//        
+//        guard let password = viewModel?.userPassword else {
+//            print("Password has not been set.")
+//            return
+//        }
+//        
+//        guard let nickName = nickNameTextField.text else {
+//            print("nickName is nil.")
+//            return
+//        }
+//
+//        guard let imageToUpload = profilePicImageView.image else {
+//            let alert = UIAlertController(title: "提示", message: "尚未選擇照片，請先拍照或選取照片再發布。", preferredStyle: .alert)
+//            alert.addAction(UIAlertAction(title: "確定", style: .default))
+//            self.present(alert, animated: true)
+//            return
+//        }
         
         // 2. 將資料存入 ViewModel (這時 ViewModel 裡已經有上一頁傳來的 email/password 了)
-        viewModel?.userNickName = nickName
-        viewModel?.profileImage = imageToUpload
+        viewModel?.userNickName = nickNameTextField.text ?? ""
+        viewModel?.profileImage = profilePicImageView.image
         
         // 3. 呼叫 ViewModel 執行註冊「三部曲」
         viewModel?.performSignUp()
     }
-    
-    // 新增使用者資料到 firebase
-//    private func createUsers(userUID: String) {
-//        guard let userProfileData else {
-//            print("userProfileData is nil.")
-//            return
-//        }
-//        
-//        // setData 會更新指定 documentID 的那個 document 的資料，如果沒有那個 collection 或 document id，則會新增
-//        database.collection("userTest").document(userUID).setData([
-//
-//            "onlineState": userProfileData.onlineState,
-//            "userName": userProfileData.userName,
-//            "userPortrait": userProfileData.userPortrait,
-//            "location": ["latitude": userProfileData.location["latitude"], "longitude": userProfileData.location["longitude"]]
-//
-//        ])
-//        
-//    }
-    
+    			
     private func setupBinding() {
         viewModel?.onSuccess = { [weak self] in
             self?.coordinator?.finishFlow()
@@ -275,52 +227,30 @@ class SignUpNickNameViewController: BaseAuthViewController {
         viewModel?.onError = { [weak self] msg in
             self?.view.makeToast(msg)
         }
+        viewModel?.onLoadingStatusChanged = { [weak self] isLoading in
+            DispatchQueue.main.async {
+                guard let self = self else { return }
+                self.actionButton.isEnabled = !isLoading
+                self.actionButton.alpha = isLoading ? 0.5 : 1.0
+                let title = isLoading ? "Signing Up..." : "Sign Up"
+                self.actionButton.setTitle(title, for: .normal)
+            }
+        }
     }
     
     private func updateBallProgress() {
         ball1.backgroundColor = .PrimaryMiddle
         ball2.backgroundColor = .PrimaryMiddle // 第二步球變色
-//        actionButton.setTitle("Sign Up", for: .normal)
-//        actionButton.addTarget(self, action: #selector(signUpTapped), for: .touchUpInside)
     }
     
     func layoutView() {
         
         self.view.backgroundColor = .PrimaryLighter
         
-        //        [logoMessageTypingAnimationView, titleLabel, stack, nickNameLabel, nickNameTextField, profilePicLabel, profilePicView, profilePicImageView, captureButton, trashButton, signUpWithEmailButton].forEach { subview in
-        //            self.view.addSubview(subview)
-        //        }
-        //
-        //        [ball1, ball2].forEach { subview in
-        //            stack.addArrangedSubview(subview)
-        //        }
-        //
-        //        ball1.snp.makeConstraints { make in
-        //            make.height.width.equalTo(8)
-        //        }
-        //
-        //        ball2.snp.makeConstraints { make in
-        //            make.height.width.equalTo(8)
-        //        }
-        //
-        //        logoMessageTypingAnimationView.snp.makeConstraints { make in
-        //            make.top.equalTo(self.view.safeAreaLayoutGuide).offset(22)
-        //            make.height.width.equalTo(34)
-        //            make.centerX.equalTo(self.view)
-        //        }
-        //
-        //        titleLabel.snp.makeConstraints { make in
-        //            make.top.equalTo(logoMessageTypingAnimationView.snp.bottom).offset(4)
-        //            make.leading.greaterThanOrEqualTo(self.view).offset(60)
-        //            make.trailing.lessThanOrEqualTo(self.view).offset(-60)
-        //            make.centerX.equalTo(self.view)
-//        }
-//        stack.snp.makeConstraints { make in
-//            make.top.equalTo(titleLabel.snp.bottom).offset(10)
-//            make.centerX.equalTo(self.view)
-//        }
-        
+                [stack, nickNameLabel, nickNameTextField, profilePicLabel, profilePicView, profilePicImageView, captureButton, captureLabel, trashButton].forEach { subview in
+                    self.view.addSubview(subview)
+                }
+
         nickNameLabel.snp.makeConstraints { make in
             make.bottom.equalTo(nickNameTextField.snp.top).offset(-5)
             make.leading.equalTo(self.view).offset(30)
@@ -349,18 +279,21 @@ class SignUpNickNameViewController: BaseAuthViewController {
             make.centerX.equalTo(self.view)
             make.height.width.equalTo(184)
         }
+        captureLabel.snp.makeConstraints { make in
+            make.centerX.equalTo(profilePicView)
+            make.top.equalTo(profilePicImageView.snp.bottom).offset(16)
+            make.trailing.equalTo(self.view).offset(-36)
+            make.leading.equalTo(self.view).offset(36)
+        }
         trashButton.snp.makeConstraints { make in
             make.bottom.equalTo(profilePicView).offset(-6)
             make.leading.equalTo(profilePicView.snp.trailing)
             make.height.width.equalTo(28)
         }
-        signUpWithEmailButton.snp.makeConstraints { make in
-            make.height.equalTo(39)
-            make.width.equalTo(119)
-            make.centerX.equalTo(self.view)
-            make.top.equalTo(profilePicView.snp.bottom).offset(36)
+        actionButton.snp.makeConstraints { make in
+            make.centerX.equalTo(view)
+            make.bottom.equalTo(view).offset(-120)
         }
-        
     }
 
 }

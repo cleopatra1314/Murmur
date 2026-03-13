@@ -48,6 +48,7 @@ class BaseAuthViewController: UIViewController {
         let btn = UIButton()
         btn.setTitleColor(.GrayScale20, for: .normal)
         btn.backgroundColor = .SecondaryMiddle
+        btn.titleLabel?.font = UIFont(name: "PingFangTC-Medium", size: 16)
         btn.layer.cornerRadius = 12
         return btn
     }()
@@ -58,6 +59,12 @@ class BaseAuthViewController: UIViewController {
         setupBaseLayout()
         logoAnimationView.play()
         logoAnimationView.loopMode = .loop
+        addTapGesture()
+    }
+    
+    private func addTapGesture(){
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        view.addGestureRecognizer(tapGesture)
     }
     
     private func setupBaseLayout() {
@@ -96,6 +103,10 @@ class BaseAuthViewController: UIViewController {
             make.height.equalTo(39)
             make.width.equalTo(119)
         }
+    }
+    
+    @objc func handleTap(_ gestureRecognizer: UITapGestureRecognizer) {
+        view.endEditing(true)
     }
     
 }
