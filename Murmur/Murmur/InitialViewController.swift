@@ -58,7 +58,7 @@ class InitialViewController: UIViewController {
         signUpWithEmailButton.backgroundColor = .SecondaryMiddle
         signUpWithEmailButton.layer.cornerRadius = 12
         signUpWithEmailButton.addTarget(self, action: #selector(signUpWithEmailButtonTouchUpInside), for: .touchUpInside)
-        signUpWithEmailButton.addTarget(self, action: #selector(signUpWithEmailButtonTouchDown), for: .touchDown)
+//        signUpWithEmailButton.addTarget(self, action: #selector(signUpWithEmailButtonTouchDown), for: .touchDown)
         signUpWithEmailButton.layer.addWhiteShadow()
         return signUpWithEmailButton
     }()
@@ -154,15 +154,12 @@ class InitialViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        authorizationAppleIDButton.isHidden = true
              
         setUpCoordinator()
         layoutBackground()
         layoutView()
         configureAppleSignInButton()
-//        setSignUpWithAppleButton()
-//        lottiePacman()
+        lottiePacman()
         lottieLogoMessageTyping()
         
     }
@@ -176,13 +173,6 @@ class InitialViewController: UIViewController {
             return
         }
         self.coordinator = RegistrationCoordinator(navigationController: nav)
-    }
-    
-    func setSignUpWithAppleButton() {
-        
-        authorizationAppleIDButton.frame = self.signInWithAppleButtonView.bounds
-        self.signInWithAppleButtonView.addSubview(authorizationAppleIDButton)
-        
     }
     
     /// 點擊 Sign In with Apple 按鈕後，請求授權
@@ -247,30 +237,27 @@ class InitialViewController: UIViewController {
         authorizationAppleIDButton.backgroundColor = UIColor.SecondarySaturate
     }
     
-    @objc func signUpWithEmailButtonTouchDown() {// 点击改变背景色
-        signUpWithEmailButton.backgroundColor = UIColor.SecondarySaturate
-    }
+//    @objc func signUpWithEmailButtonTouchDown() {// 点击改变背景色
+//        signUpWithEmailButton.backgroundColor = UIColor.SecondarySaturate
+//    }
     
-    func lottiePacman() {
+    private func lottiePacman() {
         pacmanAnimationView.play()
         pacmanAnimationView.loopMode = .loop
     }
     
-    func lottieLogoMessageTyping() {
+    private func lottieLogoMessageTyping() {
         logoMessageTypingAnimationView.play()
         logoMessageTypingAnimationView.loopMode = .loop
     }
     
     @objc func signUpWithEmailButtonTouchUpInside() {
-        signUpWithEmailButton.backgroundColor = .SecondaryMiddle
-        let signUpEmailVC = SignUpEmailViewController()
-        self.navigationController?.pushViewController(signUpEmailVC, animated: true)
+        signUpWithEmailButton.backgroundColor = UIColor.SecondarySaturate
+        coordinator?.showSignUpEmailPage()
     }
     
     @objc func signInButtonTouchUpInside() {
-        
-        coordinator?.showSignIn()
-        
+        coordinator?.showSignInPage()
     }
     
     func layoutBackground() {
@@ -289,7 +276,7 @@ class InitialViewController: UIViewController {
     }
     
     func layoutView() {
-        [titleLabel, authorizationAppleIDButton, signUpWithEmailButton, stack, logoMessageTypingAnimationView].forEach { subview in
+        [titleLabel, authorizationAppleIDButton, signUpWithEmailButton, stack, logoMessageTypingAnimationView, pacmanAnimationView].forEach { subview in
             mainView.addSubview(subview)
         }
         
@@ -332,37 +319,16 @@ class InitialViewController: UIViewController {
         signInButton.snp.makeConstraints { make in
             make.top.trailing.bottom.equalTo(stack)
         }
-//        pacmanAnimationView.snp.makeConstraints { make in
-//            make.height.width.equalTo(180)
-//            make.bottom.equalTo(self.view.safeAreaLayoutGuide).offset(-40)
-//            make.centerX.equalTo(self.view)
-//        }
-    }
-        
-    // MARK: 訪客模式
-    @objc func visitorButtonTouchUpInside() {
-        
-        createTabBarController()
-        
-    }
-    
-    // 新增使用者資料到 firebase
-    private func createUsers(userUID: String) {
-        guard let userProfileData else {
-            print("userProfileData is nil.")
-            return
+        pacmanAnimationView.snp.makeConstraints { make in
+            make.height.width.equalTo(180)
+            make.bottom.equalTo(self.view.safeAreaLayoutGuide.snp.bottom).offset(-40)
+            make.centerX.equalTo(self.view)
         }
+    }
         
-        // setData 會更新指定 documentID 的那個 document 的資料，如果沒有那個 collection 或 document id，則會新增
-        database.collection("userTest").document(userUID).setData([
-
-            "onlineState": userProfileData.onlineState,
-            "userName": userProfileData.userName,
-            "userPortrait": userProfileData.userPortrait,
-            "location": ["latitude": userProfileData.location["latitude"], "longitude": userProfileData.location["longitude"]]
-
-        ])
-        
+    // MARK: 訪客模式（尚未啟動）
+    @objc func visitorButtonTouchUpInside() {
+        createTabBarController()
     }
 
     // 由於 apple ID 登入只支援iOS 13 以上的版本，故需控制按鈕是否可使用

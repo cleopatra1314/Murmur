@@ -132,13 +132,24 @@ class SignUpEmailViewController: BaseAuthViewController {
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
         view.addGestureRecognizer(tapGesture)
         
-        setupSpecialLayout()
+        layoutView()
         lottieLogoMessageTyping()
+        setActionButton()
         
     }
     
     override func viewWillAppear(_ animated: Bool) {
         self.navigationController?.navigationBar.isHidden = false
+    }
+    
+    func setActionButton() {
+        actionButton.setTitle("Next", for: .normal)
+        actionButton.setTitleColor(.GrayScale20, for: .normal)
+        actionButton.titleLabel?.font = UIFont(name: "PingFangTC-Medium", size: 16)
+        actionButton.backgroundColor = .SecondaryMiddle
+        actionButton.layer.cornerRadius = 12
+        actionButton.addTarget(self, action: #selector(nextButtonTouchUpInside), for: .touchUpInside)
+        actionButton.addTarget(self, action: #selector(nextButtonTouchDown), for: .touchDown)
     }
         
     // swiftlint:disable function_body_length
@@ -203,7 +214,7 @@ class SignUpEmailViewController: BaseAuthViewController {
         
         viewModel?.userEmail = emailTextField.text ?? ""
         viewModel?.userPassword = passwordTextField.text ?? ""
-        coordinator?.showSignUpNickName()
+        coordinator?.showSignUpNickNamePage()
 //        self.navigationController?.pushViewController(nickNameVC, animated: true)
         
     }
@@ -219,18 +230,19 @@ class SignUpEmailViewController: BaseAuthViewController {
         }
         
         titleLabel.text = "Create a Murmur Wall Account"
-        actionButton.setTitle("Next", for: .normal)
-        actionButton.addTarget(self, action: #selector(nextButtonTouchUpInside), for: .touchUpInside)
     }
     
-//    func layoutView() {
-//        
-//        self.view.backgroundColor = .PrimaryLighter
-//        
+    private func layoutView() {
+        
+        self.view.backgroundColor = .PrimaryLighter
+        
 //        [logoMessageTypingAnimationView, titleLabel, stack, emailLabel, emailTextField, passwordLabel, passwordTextField, EULALabel, termsOfServiceButton, privacyPolicyButton, nextButton].forEach { subview in
 //            self.view.addSubview(subview)
 //        }
-//        
+        [emailLabel, emailTextField, passwordLabel, passwordTextField].forEach { subview in
+            self.view.addSubview(subview)
+        }
+        
 //        [ball1, ball2].forEach { subview in
 //            stack.addArrangedSubview(subview)
 //        }
@@ -244,7 +256,7 @@ class SignUpEmailViewController: BaseAuthViewController {
 //            make.top.trailing.bottom.equalTo(stack)
 //            make.height.width.equalTo(8)
 //        }
-//        
+        
 //        logoMessageTypingAnimationView.snp.makeConstraints { make in
 //            make.top.equalTo(self.view.safeAreaLayoutGuide).offset(22)
 //            make.height.width.equalTo(34)
@@ -261,17 +273,17 @@ class SignUpEmailViewController: BaseAuthViewController {
 //            make.top.equalTo(titleLabel.snp.bottom).offset(16)
 //            make.centerX.equalTo(self.view)
 //        }
-//        
-//        passwordLabel.snp.makeConstraints { make in
-//            make.bottom.equalTo(passwordTextField.snp.top).offset(-5)
-//            make.leading.equalTo(self.view).offset(30)
-//        }
-//        passwordTextField.snp.makeConstraints { make in
-//            make.bottom.equalTo(self.view.snp.centerY).offset(8)
-//            make.leading.equalTo(self.view).offset(30)
-//            make.trailing.equalTo(self.view).offset(-30)
-//            make.height.equalTo(43)
-//        }
+        
+        passwordLabel.snp.makeConstraints { make in
+            make.bottom.equalTo(passwordTextField.snp.top).offset(-5)
+            make.leading.equalTo(self.view).offset(30)
+        }
+        passwordTextField.snp.makeConstraints { make in
+            make.bottom.equalTo(self.view.snp.centerY).offset(8)
+            make.leading.equalTo(self.view).offset(30)
+            make.trailing.equalTo(self.view).offset(-30)
+            make.height.equalTo(43)
+        }
 //        EULALabel.snp.makeConstraints { make in
 //            make.top.equalTo(passwordTextField.snp.bottom).offset(20)
 //            make.leading.equalTo(passwordTextField)
@@ -284,22 +296,22 @@ class SignUpEmailViewController: BaseAuthViewController {
 //            make.top.equalTo(EULALabel.snp.bottom).offset(0)
 //            make.leading.equalTo(termsOfServiceButton.snp.trailing).offset(4)
 //        }
-//        emailTextField.snp.makeConstraints { make in
-//            make.bottom.equalTo(passwordLabel.snp.top).offset(-18)
-//            make.leading.equalTo(self.view).offset(30)
-//            make.trailing.equalTo(self.view).offset(-30)
-//            make.height.equalTo(43)
-//        }
-//        emailLabel.snp.makeConstraints { make in
-//            make.bottom.equalTo(emailTextField.snp.top).offset(-5)
-//            make.leading.equalTo(passwordTextField)
-//        }
-//        nextButton.snp.makeConstraints { make in
-//            make.height.equalTo(39)
-//            make.width.equalTo(119)
-//            make.trailing.equalTo(self.view).offset(-30)
-//            make.top.equalTo(passwordTextField.snp.bottom).offset(112)
-//        }
-//        
-//    }
+        emailTextField.snp.makeConstraints { make in
+            make.bottom.equalTo(passwordLabel.snp.top).offset(-18)
+            make.leading.equalTo(self.view).offset(30)
+            make.trailing.equalTo(self.view).offset(-30)
+            make.height.equalTo(43)
+        }
+        emailLabel.snp.makeConstraints { make in
+            make.bottom.equalTo(emailTextField.snp.top).offset(-5)
+            make.leading.equalTo(passwordTextField)
+        }
+        actionButton.snp.makeConstraints { make in
+            make.height.equalTo(39)
+            make.width.equalTo(119)
+            make.trailing.equalTo(self.view).offset(-30)
+            make.top.equalTo(passwordTextField.snp.bottom).offset(112)
+        }
+        
+    }
 }

@@ -17,26 +17,22 @@ class RegistrationCoordinator {
         self.navigationController = navigationController
     }
     
-    func start() {
-        showSignIn() // 起點
-    }
-    
-    func showSignIn() {
+    func showSignInPage() {
         let vc = SignInViewController()
         vc.coordinator = self
         vc.viewModel = self.viewModel
         
-        navigationController.viewControllers = [vc]
+        navigationController.pushViewController(vc, animated: true)
     }
     
-    func showSignUpEmail() {
+    func showSignUpEmailPage() {
         let vc = SignUpEmailViewController()
         vc.coordinator = self
         vc.viewModel = self.viewModel
         navigationController.pushViewController(vc, animated: true)
     }
     
-    func showSignUpNickName() {
+    func showSignUpNickNamePage() {
         let vc = SignUpNickNameViewController()
         vc.coordinator = self
         vc.viewModel = self.viewModel

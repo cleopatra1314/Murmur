@@ -25,7 +25,7 @@ class BaseAuthViewController: UIViewController {
     let stack: UIStackView = {
         let stack = UIStackView()
         stack.axis = .horizontal
-        stack.spacing = 18
+        stack.spacing = 16
         return stack
     }()
     let ball1: UIView = {
@@ -85,6 +85,11 @@ class BaseAuthViewController: UIViewController {
             make.top.equalTo(logoAnimationView.snp.bottom).offset(4)
             make.centerX.equalToSuperview()
         }
+        
+        stack.snp.makeConstraints { make in
+                    make.top.equalTo(titleLabel.snp.bottom).offset(16)
+                    make.centerX.equalTo(self.view)
+                }
         
         // 設定按鈕的基本位置（之後各頁面可以微調）
         actionButton.snp.makeConstraints { make in
