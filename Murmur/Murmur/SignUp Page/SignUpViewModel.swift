@@ -86,30 +86,50 @@ class SignUpViewModel {
 //    }
     // SignUpViewModel.swift
     func performSignUp() {
-        
+        print("🔥 DEBUG: performSignUp 被呼叫了！時間：\(Date().timeIntervalSince1970)")
         guard !userEmail.isEmpty, !userPassword.isEmpty else {
             onError?("請先設定信箱及密碼哦")
             return
         }
-        guard let image = profileImage, !userNickName.isEmpty else {
-            onError?("還缺了大頭照或暱稱誒")
-            return
-        }
+//        guard let image = profileImage, !userNickName.isEmpty else {
+//            onError?("還缺了大頭照或暱稱誒")
+//            return
+//        }
+        let isDefaultImage = (profileImage == UIImage(named: "userProfilePlaceholder"))
+            
+            if isDefaultImage || profileImage == nil {
+                // ✅ 沒選照片：跳過 Storage，直接寫入 Firestore，給一個空字串或預設路徑
+                self.createAccount(imageUrl: "userProfilePlaceholder.png")
+            } else {
+                // ✅ 有選照片：才去消耗 Firebase Storage 的配額
+                self.onLoadingStatusChanged?(true)
+                FirebaseManager.shared.uploadImage(profileImage!) { [weak self] result in
+                        switch result {
+                        case .success(let url):
+                            // 第二步：建立 Auth 帳號
+                            self?.createAccount(imageUrl: url.absoluteString)
+                            
+                        case .failure(let error):
+                            self?.onLoadingStatusChanged?(false)
+                            self?.onError?(error.localizedDescription)
+                        }
+                }
+            }
 
-        onLoadingStatusChanged?(true)
+//        onLoadingStatusChanged?(true)
 
         // 第一步：上傳圖片
-        FirebaseManager.shared.uploadImage(image) { [weak self] result in
-            switch result {
-            case .success(let url):
-                // 第二步：建立 Auth 帳號
-                self?.createAccount(imageUrl: url.absoluteString)
-                
-            case .failure(let error):
-                self?.onLoadingStatusChanged?(false)
-                self?.onError?(error.localizedDescription)
-            }
-        }
+//        FirebaseManager.shared.uploadImage(image) { [weak self] result in
+//            switch result {
+//            case .success(let url):
+//                // 第二步：建立 Auth 帳號
+//                self?.createAccount(imageUrl: url.absoluteString)
+//                
+//            case .failure(let error):
+//                self?.onLoadingStatusChanged?(false)
+//                self?.onError?(error.localizedDescription)
+//            }
+//        }
     }
 
     private func createAccount(imageUrl: String) {

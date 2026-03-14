@@ -197,24 +197,62 @@ extension FirebaseManager {
     //        }
     
     // MARK: 上傳到 firestorage 並拿到 captured image URL
+//    func uploadImage(_ image: UIImage, completion: @escaping (Result<URL, Error>) -> Void) {
+//        // 1. 確保圖片能轉成 Data
+//            guard let imageData = image.jpegData(compressionQuality: 0.3) else {
+//                completion(.failure(ImageUploadError.conversionFailed))
+//                return
+//            }
+//
+//        let fileReference = Storage.storage().reference().child(UUID().uuidString + ".jpg")
+//            
+//            fileReference.putData(imageData, metadata: nil) { result in
+//                switch result {
+//                case .success:
+//                    fileReference.downloadURL(completion: completion)
+//                case .failure(let error):
+//                    completion(.failure(error))
+//                    return
+//                }
+//            }
+//    }
+    
     func uploadImage(_ image: UIImage, completion: @escaping (Result<URL, Error>) -> Void) {
-        // 1. 確保圖片能轉成 Data
-            guard let imageData = image.jpegData(compressionQuality: 0.3) else {
-                completion(.failure(ImageUploadError.conversionFailed))
+        // 1. 確保圖片能轉成 Data，並稍微降低品質以提高上傳成功率
+        guard let imageData = image.jpegData(compressionQuality: 0.5) else {
+            completion(.failure(ImageUploadError.conversionFailed))
+            return
+        }
+
+        // 2. ✅ 修復：明確指定資料夾路徑 "portraits/"，這能讓 Firebase 更好的管理 Session
+        let filename = UUID().uuidString + ".jpg"
+        let fileReference = storage.reference().child("portraits").child(UUID().uuidString + ".jpg")
+        
+        // 3. 設定 Metadata (這能幫助伺服器識別檔案類型，減少 400 錯誤)
+        let metadata = StorageMetadata()
+        metadata.contentType = "image/jpeg"
+
+        // 4. 開始上傳
+        fileReference.putData(imageData, metadata: metadata) { metadata, error in
+            if let error = error {
+                // 💡 如果這裡噴 Code 400，代表連線被中斷或重複觸發
+                completion(.failure(error))
                 return
             }
-
-        let fileReference = Storage.storage().reference().child(UUID().uuidString + ".jpg")
             
-            fileReference.putData(imageData, metadata: nil) { result in
-                switch result {
-                case .success:
-                    fileReference.downloadURL(completion: completion)
-                case .failure(let error):
+            // 5. 上傳成功，抓取 URL
+            fileReference.downloadURL { url, error in
+                if let error = error {
+                    let nsError = error as NSError
+                    print("❌ DownloadURL Error: \(nsError.localizedDescription)")
+                    print("❌ Error Code: \(nsError.code)")
+                    
                     completion(.failure(error))
-                    return
+                } else if let url = url {
+                    completion(.success(url))
                 }
             }
+        }
     }
     
     //MARK: Users 相關
